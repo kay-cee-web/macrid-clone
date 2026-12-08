@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { toast } from "sonner";
+import { PlaceholderNote } from "@/components/campaigns/PlaceholderNote";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
-import { Pill } from "@/components/ui/Pill";
 import { Textarea } from "@/components/ui/Textarea";
 import { TextField } from "@/components/ui/TextField";
 import { extractApiError } from "@/lib/api/errors";
@@ -80,16 +80,7 @@ export function ReplyEditor({ email, onDone, onRewritten }: ReplyEditorProps) {
           className={placeholders.length ? "border-warn" : undefined}
         />
       </Field>
-      {placeholders.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-warn">Fill in before sending</span>
-          {placeholders.map((placeholder) => (
-            <Pill key={placeholder} tone="warn">
-              {placeholder}
-            </Pill>
-          ))}
-        </div>
-      )}
+      <PlaceholderNote placeholders={placeholders} />
 
       <RewriteForm
         emailId={email.id}
