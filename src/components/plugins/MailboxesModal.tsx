@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
+import { buttonStyles } from "@/components/ui/button-styles";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { Modal } from "@/components/ui/Modal";
 import { Pill } from "@/components/ui/Pill";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { inboxSetupHref } from "@/data/inbox";
 import { useAsync } from "@/hooks/useAsync";
 import { extractApiError } from "@/lib/api/errors";
 import { deleteMailbox, fetchMailboxes, testMailbox, type Mailbox } from "@/services/mailboxes";
@@ -15,7 +18,8 @@ type MailboxesModalProps = { onClose: () => void; onAdd: () => void; onChanged: 
 
 /**
  * Every connected mailbox, each testable and removable on its own. The agent
- * reads the first unless a task names another address.
+ * reads the first unless a task names another address. Each row also leads to
+ * its inbox assistant setup, and says when the assistant is on.
  */
 export function MailboxesModal({ onClose, onAdd, onChanged }: MailboxesModalProps) {
   const mailboxes = useAsync(fetchMailboxes, [], "Could not load your mailboxes");
@@ -61,10 +65,14 @@ export function MailboxesModal({ onClose, onAdd, onChanged }: MailboxesModalProp
                 <span className="truncate text-sm font-medium text-ink">{mailbox.email || "Unnamed mailbox"}</span>
                 <span className="flex flex-wrap items-center gap-2">
                   {mailbox.active ? <Pill tone="good" dot>Working</Pill> : <Pill tone="bad" dot>Not working</Pill>}
+                  {mailbox.assistantOn && <Pill tone="accent">Assistant on</Pill>}
                   {mailbox.provider && <span className="font-mono text-xs text-faint">{mailbox.provider}</span>}
                 </span>
                 {mailbox.error && <span className="text-xs text-bad">{mailbox.error}</span>}
               </div>
+              <Link href={inboxSetupHref(mailbox.id)} className={buttonStyles({ variant: "ghost", size: "sm" })}>
+                Assistant
+              </Link>
               <Button size="sm" variant="ghost" loading={testing === mailbox.id} onClick={() => void test(mailbox)}>
                 Test
               </Button>

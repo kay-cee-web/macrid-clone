@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
-import { Checkbox } from "@/components/ui/Checkbox";
 import { Field } from "@/components/ui/Field";
 import { Modal } from "@/components/ui/Modal";
 import { Select } from "@/components/ui/Select";
@@ -13,15 +12,13 @@ import { useAsync } from "@/hooks/useAsync";
 import { extractApiError, fieldErrors } from "@/lib/api/errors";
 import { createMailbox, fetchMailboxProviders, type MailboxInput } from "@/services/mailboxes";
 import { MailboxProviderHelp } from "./MailboxProviderHelp";
-
-const ENCRYPTION = [
-  { value: "ssl", label: "SSL" },
-  { value: "tls", label: "STARTTLS" },
-  { value: "none", label: "None" },
-];
+import { MailboxServerFields } from "./MailboxServerFields";
 
 type Values = Required<Omit<MailboxInput, "validate_cert">> & { selfSigned: boolean };
-const EMPTY: Values = { provider: "", email: "", password: "", host: "", port: "993", encryption: "ssl", selfSigned: false };
+const EMPTY: Values = {
+  provider: "", email: "", password: "", host: "", port: "993", encryption: "ssl", selfSigned: false,
+  smtp_host: "", smtp_port: "465", smtp_encryption: "ssl",
+};
 
 /**
  * Connect a mailbox for reading: pick the provider, then an address and an
@@ -50,6 +47,7 @@ export function MailboxModal({ onClose, onConnected }: { onClose: () => void; on
     if (!values.email.trim()) missing.email = "Enter the email address.";
     if (!values.password.trim()) missing.password = "Paste the app password.";
     if (custom && !values.host.trim()) missing.host = "Enter the IMAP host.";
+    if (custom && values.smtp_host.trim() && !/^\d{1,5}$/.test(values.smtp_port.trim())) missing.smtp_port = "A number, like 465.";
     if (Object.keys(missing).length) return setErrors(missing);
 
     setSaving(true);
@@ -68,7 +66,7 @@ export function MailboxModal({ onClose, onConnected }: { onClose: () => void; on
   }
 
   return (
-    <Modal open onClose={onClose} title="Connect a mailbox" description="Agents read your mail through it. It never sends.">
+    <Modal open onClose={onClose} title="Connect a mailbox" description="Agents read your mail through it.">
       {providers.status === "error" ? (
         <div role="alert" className="grid justify-items-start gap-3 text-sm text-bad">
           {providers.error}
@@ -90,23 +88,7 @@ export function MailboxModal({ onClose, onConnected }: { onClose: () => void; on
           <PasswordField id="mailbox-password" label={custom ? "Password" : "App password"} autoComplete="new-password"
             error={errors.password} value={values.password} onChange={(e) => set("password", e.target.value)}
             hint={custom ? undefined : "Paste it as shown. Spaces are fine."} />
-          {custom && (
-            <>
-              <div className="grid gap-4 sm:grid-cols-[1fr_7rem]">
-                <TextField id="mailbox-host" label="IMAP host" placeholder="imap.example.com" error={errors.host}
-                  value={values.host} onChange={(e) => set("host", e.target.value)} />
-                <TextField id="mailbox-port" label="Port" type="number" error={errors.port}
-                  value={values.port} onChange={(e) => set("port", e.target.value)} />
-              </div>
-              <Field id="mailbox-encryption" label="Encryption" error={errors.encryption}>
-                <Select id="mailbox-encryption" value={values.encryption} onChange={(e) => set("encryption", e.target.value)}>
-                  {ENCRYPTION.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                </Select>
-              </Field>
-              <Checkbox id="mailbox-self-signed" label="The server uses a self-signed certificate"
-                checked={values.selfSigned} onChange={(e) => set("selfSigned", e.target.checked)} />
-            </>
-          )}
+          {custom && <MailboxServerFields values={values} errors={errors} set={set} />}
           <div className="flex justify-end gap-2 pt-1">
             <Button variant="ghost" onClick={onClose}>Cancel</Button>
             <Button type="submit" loading={saving}>{saving ? "Testing the login…" : "Connect mailbox"}</Button>

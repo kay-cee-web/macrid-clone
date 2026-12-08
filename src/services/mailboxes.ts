@@ -5,7 +5,9 @@ import { pickField, pickList, toBool, toMaybeNumber, toText } from "@/lib/api/pi
 /**
  * Mailboxes: IMAP with an app password, the only way an agent reads mail
  * (Gmail's OAuth connection sends only). The backend tests every mailbox
- * before saving it. No sample payloads shipped, so rows are read tolerantly.
+ * before saving it. Since 2026-12-07 a row also says whether the inbox
+ * assistant is on, and a custom server can carry SMTP (`smtp_host`, `smtp_port`,
+ * `smtp_encryption`: ssl or tls) so the assistant can send from it.
  */
 type Row = Record<string, unknown>;
 
@@ -22,7 +24,15 @@ export type MailboxProvider = {
   custom: boolean;
 };
 
-export type Mailbox = { id: string; email: string; provider: string; active: boolean; error: string };
+export type Mailbox = {
+  id: string;
+  email: string;
+  provider: string;
+  active: boolean;
+  error: string;
+  /** The inbox assistant is switched on for it (added 2026-12-07). */
+  assistantOn: boolean;
+};
 
 export const CUSTOM_PROVIDER = "custom";
 
@@ -78,6 +88,7 @@ export async function fetchMailboxes(): Promise<Mailbox[]> {
     provider: toText(row.provider),
     active: toBool(pickField(row, ["is_active", "active", "status"]), true),
     error: toText(pickField(row, ["last_error", "error"])),
+    assistantOn: toBool(row.assistant_on, false),
   }));
 }
 
@@ -89,13 +100,25 @@ export type MailboxInput = {
   port?: string;
   encryption?: string;
   validate_cert?: boolean;
+  /** Custom only, all optional: without them the mailbox saves reply drafts but can't send. */
+  smtp_host?: string;
+  smtp_port?: string;
+  smtp_encryption?: string;
 };
 
 /** The backend strips spaces from app passwords and tests the login before saving. */
 export async function createMailbox(input: MailboxInput) {
   const custom = input.provider === CUSTOM_PROVIDER;
+  const smtpHost = input.smtp_host?.trim();
   const body = custom
-    ? { ...input, port: input.port ? Number(input.port) : undefined }
+    ? {
+        ...input,
+        port: input.port ? Number(input.port) : undefined,
+        // An SMTP server goes whole or not at all: no host, no port or encryption either.
+        smtp_host: smtpHost || undefined,
+        smtp_port: smtpHost && input.smtp_port ? Number(input.smtp_port) : undefined,
+        smtp_encryption: smtpHost ? input.smtp_encryption : undefined,
+      }
     : { provider: input.provider, email: input.email, password: input.password };
   const { data } = await api.post("/mailboxes", body);
   assertEnvelope(data, "Could not connect the mailbox");

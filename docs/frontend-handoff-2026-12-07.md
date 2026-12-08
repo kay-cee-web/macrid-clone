@@ -795,9 +795,9 @@ Tick these off as they ship. Suggested order: the connect pages first (they unbl
 - [ ] Employees: Lindy-style hire grid with missing-connection buttons, list, detail, Run shift now, Let go
 - [ ] Suggestions full list with tabs and Look now
 - [x] Bell, Notifications page, Settings › Notifications
-- [ ] Inbox assistant setup per mailbox
-- [ ] Inbox list, filters, stats card, email detail with Send / Rewrite / Category / No reply needed
-- [ ] Mailboxes page: SMTP fields for Other, assistant\_on pill
+- [x] Inbox assistant setup per mailbox
+- [x] Inbox list, filters, stats card, email detail with Send / Rewrite / Category / No reply needed
+- [x] Mailboxes page: SMTP fields for Other, assistant\_on pill
 - [ ] Forms: list, create/edit, connect screen with Apps Script, Send a test, captured list
 - [ ] Replies: approval queue, bulk approve, placeholder highlighting
 - [ ] Sequences: list, builder, Write it for me, switch on/pause, People tab, add people
