@@ -801,7 +801,7 @@ Tick these off as they ship. Suggested order: the connect pages first (they unbl
 - [x] Forms: list, create/edit, connect screen with Apps Script, Send a test, captured list
 - [x] Replies: approval queue, bulk approve, placeholder highlighting
 - [x] Sequences: list, builder, Write it for me, switch on/pause, People tab, add people
-- [ ] Newsletters & one-sends: newsletter form, signup URL + embed snippet, editor with AI draft, test, send/schedule, history, cancel
+- [x] Newsletters & one-sends: newsletter form, signup URL + embed snippet, editor with AI draft, test, send/schedule, history, cancel
 - [x] Unsubscribe page at app.dexisphere.com/api/unsubscribe/{track\_code}?email= (check it exists)
 - [ ] Wording pass: "customer" everywhere, never "lead"; US$ with two decimals
 
