@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { PanelLeftOpen } from "lucide-react";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { IconButton } from "@/components/ui/IconButton";
-import { MAIN_NAV, SETTINGS_NAV, type NavItem } from "@/data/nav";
+import { MAIN_NAV, NAV_GROUPS, SETTINGS_NAV, type NavItem } from "@/data/nav";
 import { cn } from "@/lib/cn";
 import { isActivePath } from "@/lib/ui/nav";
 
@@ -43,6 +43,13 @@ export function SidebarRail({ onExpand }: { onExpand: () => void }) {
           <RailLink key={item.href} item={item} active={isActivePath(pathname, item.href, item.matchPrefix)} />
         ))}
       </nav>
+      {NAV_GROUPS.map((group) => (
+        <nav key={group.label} aria-label={group.label} className="grid gap-1 border-t border-line pt-4">
+          {group.items.map((item) => (
+            <RailLink key={item.href} item={item} active={isActivePath(pathname, item.href, item.matchPrefix)} />
+          ))}
+        </nav>
+      ))}
       <div className="mt-auto">
         <RailLink item={SETTINGS_NAV} active={isActivePath(pathname, SETTINGS_NAV.href, SETTINGS_NAV.matchPrefix)} />
       </div>

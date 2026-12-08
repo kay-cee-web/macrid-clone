@@ -1,5 +1,6 @@
 import { CONNECTORS } from "@/data/connectors";
 import { SIGNS_WITH_KEY } from "@/data/connectors/payments";
+import type { AppsSnapshot } from "@/types/apiConnection";
 import type { EmailPlatformConnection } from "@/types/emailPlatform";
 import type { PaymentConnection } from "@/types/payment";
 import type { WorkToolConnection } from "@/types/workTool";
@@ -81,6 +82,29 @@ export function applyWorkTools(state: State, connections: WorkToolConnection[]) 
       status: first.problem ? "attention" : "connected",
       recordId: first.id,
       detail: first.problem || first.account || reports,
+    });
+  }
+}
+
+/**
+ * GET /automation-connections/presets: `connection_id` set means connected.
+ * The row behind it adds `last_error` (Needs attention) and /apps/usage the
+ * tokens spent through it, which is what the card says while it works.
+ */
+export function applyApps(state: State, { presets, connections, usage, days }: AppsSnapshot) {
+  const set = writer(state, "apps");
+  for (const connector of CONNECTORS.filter((c) => c.store === "apps")) {
+    const id = presets.find((p) => p.preset === connector.key)?.connectionId;
+    if (!id) {
+      set(connector.key, { status: "disconnected", recordId: null, detail: "" });
+      continue;
+    }
+    const problem = connections.find((c) => c.id === id)?.lastError ?? "";
+    const tokens = usage.find((u) => u.connectionId === id)?.tokens ?? 0;
+    set(connector.key, {
+      status: problem ? "attention" : "connected",
+      recordId: id,
+      detail: problem || (tokens ? `${tokens.toLocaleString()} tokens in ${days} days` : "No use yet"),
     });
   }
 }

@@ -91,6 +91,7 @@ const MENTIONS: [PlatformId, RegExp][] = [
   ["jira", /\bjira\b/i],
   ["github", /\bgithub\b/i],
   ["shopify", /\bshopify\b/i],
+  ["creativeklux", /\bcreative\s?klux\b/i],
 ];
 
 export const platformsMentioned = (text: string): PlatformId[] =>

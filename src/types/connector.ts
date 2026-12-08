@@ -8,7 +8,7 @@ import type { ChannelProvider } from "./channel";
  */
 export type ConnectorCategory =
   | "google" | "microsoft" | "mailbox" | "messaging" | "payments" | "sending" | "prospect" | "email_platform"
-  | "work" | "planned";
+  | "work" | "apps" | "planned";
 
 /**
  * oauth     consent popup via the connector's `connect` route
@@ -16,8 +16,10 @@ export type ConnectorCategory =
  * external  set up inside the main Macrid app (e.g. WhatsApp Business, Facebook)
  * channel   one agent's chat link (WhatsApp, Telegram), paired in its settings
  * planned   no route yet; listed so the gap is visible until the backend builds it
+ * app       one-click: the browser goes to the app's consent page and comes back
+ *           to /autopilot/connections (Creativeklux, Woxelo, Ebunode)
  */
-export type ConnectorAuth = "oauth" | "api_key" | "external" | "channel" | "planned";
+export type ConnectorAuth = "oauth" | "api_key" | "external" | "channel" | "planned" | "app";
 
 export type ConnectorField = {
   name: string;
@@ -57,13 +59,13 @@ export type Connector = {
    * /integrations: platform_apis (Google Places), mail_accounts (SMTP),
    * sms_senders (Twilio), mailboxes (IMAP, for reading mail), payments
    * (/payments/connections), email_platforms (/email-platforms), work_tools
-   * (/work-tools). That route is the last word on its status and takes its
-   * writes — see `services/connectionSources.ts`.
+   * (/work-tools), apps (/automation-connections/presets). That route is the
+   * last word on its status and takes its writes — see `services/connectionSources.ts`.
    *
    * mail_accounts, sms_senders and mailboxes can hold several, so they are
    * added one by one; disconnecting removes them all.
    */
-  store?: "platform_apis" | "mail_accounts" | "sms_senders" | "mailboxes" | "payments" | "email_platforms" | "work_tools";
+  store?: "platform_apis" | "mail_accounts" | "sms_senders" | "mailboxes" | "payments" | "email_platforms" | "work_tools" | "apps";
   optional?: boolean;
 };
 

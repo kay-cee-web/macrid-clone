@@ -1,4 +1,4 @@
-import { Cpu, Database, House, LayoutGrid, NotebookPen, Settings, Sunrise, Video, type LucideIcon } from "lucide-react";
+import { Cpu, Database, House, LayoutGrid, NotebookPen, Plug, Settings, Sunrise, Video, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
   href: string;
@@ -20,6 +20,22 @@ export const MAIN_NAV: NavItem[] = [
   { href: "/meetings", label: "Meetings", Icon: Video, matchPrefix: true },
   { href: "/notes", label: "Notes", Icon: NotebookPen, matchPrefix: true },
   { href: "/records", label: "Records", Icon: Database, matchPrefix: true },
+];
+
+export type NavGroup = { label: string; items: NavItem[] };
+
+/**
+ * The handoff's sidebar groups (2026-12-07), under the main sections in the
+ * sidebar, the drawer and the rail — not the phone tab bar, which has room for
+ * five. Each item arrives with its page, so none ever leads to a 404; the
+ * handoff's order is Automations, Inbox, Employees, Connections, Fixes, Value,
+ * then Customers & campaigns.
+ */
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    label: "Autopilot",
+    items: [{ href: "/autopilot/connections", label: "Connections", Icon: Plug, matchPrefix: true }],
+  },
 ];
 
 /** The sidebar keeps Settings in its footer; the phone tab bar gives it a tab of its own. */

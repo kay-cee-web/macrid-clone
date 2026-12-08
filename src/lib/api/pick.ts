@@ -10,6 +10,17 @@ export const toNumber = (value: unknown) => (Number.isFinite(Number(value)) ? Nu
 export const toText = (value: unknown) =>
   typeof value === "string" ? value.trim() : typeof value === "number" ? String(value) : "";
 
+/**
+ * Some routes send dates as Laravel's bare "2026-12-08 14:05:19", which is UTC
+ * but carries no marker, so the browser would read it as local time (and older
+ * Safari not at all). That form becomes ISO with a Z; anything else passes
+ * through untouched. Seen on /automation-connections, 2026-12-08.
+ */
+export function toUtcIso(value: unknown): string {
+  const text = toText(value);
+  return /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(text) ? `${text.replace(" ", "T")}Z` : text;
+}
+
 /** A number when the value is numeric, otherwise null (for "no data" vs 0). */
 export const toMaybeNumber = (value: unknown) =>
   value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? null : Number(value);

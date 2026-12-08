@@ -8,6 +8,7 @@ export const PLATFORMS = {
   facebook: { name: "Facebook", connectors: ["facebook"] },
   // No LinkedIn, X, Instagram, TikTok or YouTube: the backend dropped its own
   // social connectors (handoff 2026-12-07). Posting goes through Creativeklux.
+  creativeklux: { name: "Creativeklux", connectors: ["creativeklux"] },
   /** Posting to a channel the user runs, not the agent's own Telegram chat channel. */
   telegram: { name: "Telegram", connectors: ["telegram_channel"] },
   google_business: { name: "Google Business", connectors: ["gbp"] },

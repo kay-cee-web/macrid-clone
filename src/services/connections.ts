@@ -2,6 +2,8 @@ import { api } from "@/lib/api/client";
 import { assertEnvelope } from "@/lib/api/errors";
 import { blankState, readRows } from "@/lib/connections/readState";
 import type { Connections, ConnectionState, Connector } from "@/types/connector";
+import { deleteApiConnection } from "./apiConnections";
+import { connectAppWithKey } from "./apps";
 import { readOthers, readOwnedGroups } from "./connectionSources";
 import { connectEmailPlatform, disconnectEmailPlatform } from "./emailPlatforms";
 import { disconnectGoogleService } from "./googleConnectors";
@@ -57,11 +59,15 @@ const DELETE_BY_ID: Partial<Record<NonNullable<Connector["store"]>, (id: string,
   payments: deletePaymentConnection,
   email_platforms: disconnectEmailPlatform,
   work_tools: disconnectWorkTool,
+  // Revokes the key on the app's side as well.
+  apps: deleteApiConnection,
 };
 
 export async function connectApiKey(connector: Connector, values: Record<string, string>, source: Connections["source"]) {
   if (connector.store === "mail_accounts") return createMailAccount(values);
   if (connector.store === "sms_senders") return createSmsSender(values);
+  // "Use an API key instead" on an app card.
+  if (connector.store === "apps") return connectAppWithKey(connector.key, values.secret ?? "", connector.name);
   // The key is tested and saved, and the lists come back with it; the target is chosen next.
   if (connector.store === "email_platforms") {
     const { message } = await connectEmailPlatform(connector.key, values, connector.name);

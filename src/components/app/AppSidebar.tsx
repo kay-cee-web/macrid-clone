@@ -5,7 +5,7 @@ import { PanelLeftClose } from "lucide-react";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { IconButton } from "@/components/ui/IconButton";
 import { Logo } from "@/components/ui/Logo";
-import { MAIN_NAV } from "@/data/nav";
+import { MAIN_NAV, NAV_GROUPS } from "@/data/nav";
 import { FavoriteAgents } from "./FavoriteAgents";
 import { NavLink } from "./NavLink";
 import { RecentAgents } from "./RecentAgents";
@@ -46,6 +46,17 @@ export function AppSidebar({ onNavigate, onCollapse }: AppSidebarProps) {
           </NavLink>
         ))}
       </nav>
+
+      {NAV_GROUPS.map((group) => (
+        <nav key={group.label} aria-label={group.label} className="grid gap-1">
+          <span className="px-3 pb-1 text-sm text-muted">{group.label}</span>
+          {group.items.map(({ href, label, Icon, matchPrefix }) => (
+            <NavLink key={href} href={href} icon={<Icon />} matchPrefix={matchPrefix} onNavigate={onNavigate}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+      ))}
 
       <FavoriteAgents onNavigate={onNavigate} />
       <RecentAgents onNavigate={onNavigate} />
