@@ -13,6 +13,10 @@ const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
 
+const GTAG_BOOT_SCRIPT = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`;
+
 /** Defaults for every page; each page adds its own through `pageMetadata`. No canonical here, or every page would inherit "/". */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -48,6 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <InlineScript html={THEME_BOOT_SCRIPT} />
         <JsonLd data={structuredData()} />
+        {/* Google Tag Manager */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WC47H9Z4" />
+        <InlineScript html={GTAG_BOOT_SCRIPT} />
         {/* Woxelo live chat widget */}
         <script
           defer
