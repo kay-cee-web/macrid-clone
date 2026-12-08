@@ -798,7 +798,7 @@ Tick these off as they ship. Suggested order: the connect pages first (they unbl
 - [x] Inbox assistant setup per mailbox
 - [x] Inbox list, filters, stats card, email detail with Send / Rewrite / Category / No reply needed
 - [x] Mailboxes page: SMTP fields for Other, assistant\_on pill
-- [ ] Forms: list, create/edit, connect screen with Apps Script, Send a test, captured list
+- [x] Forms: list, create/edit, connect screen with Apps Script, Send a test, captured list
 - [ ] Replies: approval queue, bulk approve, placeholder highlighting
 - [ ] Sequences: list, builder, Write it for me, switch on/pause, People tab, add people
 - [ ] Newsletters & one-sends: newsletter form, signup URL + embed snippet, editor with AI draft, test, send/schedule, history, cancel

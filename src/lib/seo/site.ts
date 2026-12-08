@@ -28,6 +28,7 @@ export const PRIVATE_PATHS = [
   "/notes",
   "/notifications",
   "/autopilot",
+  "/customers",
   "/forgot-password",
   "/email-verify",
   // The unsubscribe page acts on arrival, so no crawler should ever load it.

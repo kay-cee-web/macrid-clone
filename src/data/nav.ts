@@ -1,4 +1,4 @@
-import { Cpu, Database, House, Inbox, LayoutGrid, NotebookPen, Plug, Settings, Sunrise, Video, type LucideIcon } from "lucide-react";
+import { ClipboardList, Cpu, Database, House, Inbox, LayoutGrid, NotebookPen, Plug, Settings, Sunrise, Video, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
   href: string;
@@ -38,6 +38,10 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/autopilot/inbox", label: "Inbox", Icon: Inbox, matchPrefix: true },
       { href: "/autopilot/connections", label: "Connections", Icon: Plug, matchPrefix: true },
     ],
+  },
+  {
+    label: "Customers & campaigns",
+    items: [{ href: "/customers/forms", label: "Forms", Icon: ClipboardList, matchPrefix: true }],
   },
 ];
 
