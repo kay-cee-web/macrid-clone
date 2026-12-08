@@ -781,7 +781,7 @@ Tick these off as they ship. Suggested order: the connect pages first (they unbl
 **Dexisphere**
 
 - [x] Remove Social media and Ads tabs, screens and calls
-- [ ] Sidebar groups Autopilot and Customers & campaigns, with badges
+- [x] Sidebar groups Autopilot and Customers & campaigns, with badges
 - [x] Connections page: three app cards with Connect, the ?connected / ?connect\_error landing, usage, Disconnect, "Use an API key instead"
 - [x] Connections page: Connect any API list, form, test, notes
 - [x] Automations list with Describe box and Suggested strip
@@ -792,7 +792,7 @@ Tick these off as they ship. Suggested order: the connect pages first (they unbl
 - [x] Value
 - [x] Flow chart component (all step types including http and condition branches)
 - [x] Trigger forms for email.received and email.sorted in the builder
-- [ ] Employees: Lindy-style hire grid with missing-connection buttons, list, detail, Run shift now, Let go
+- [x] Employees: Lindy-style hire grid with missing-connection buttons, list, detail, Run shift now, Let go
 - [x] Suggestions full list with tabs and Look now
 - [x] Bell, Notifications page, Settings › Notifications
 - [x] Inbox assistant setup per mailbox
@@ -803,7 +803,7 @@ Tick these off as they ship. Suggested order: the connect pages first (they unbl
 - [x] Sequences: list, builder, Write it for me, switch on/pause, People tab, add people
 - [x] Newsletters & one-sends: newsletter form, signup URL + embed snippet, editor with AI draft, test, send/schedule, history, cancel
 - [x] Unsubscribe page at app.dexisphere.com/api/unsubscribe/{track\_code}?email= (check it exists)
-- [ ] Wording pass: "customer" everywhere, never "lead"; US$ with two decimals
+- [x] Wording pass: "customer" everywhere, never "lead"; US$ with two decimals
 
 **Test it end to end** (use a real Gmail with an app password and free Creativeklux, Woxelo and Ebunode accounts):
 

@@ -1,6 +1,6 @@
 import {
   ClipboardList, Cpu, Database, House, Inbox, LayoutGrid, ListOrdered, MailCheck, Newspaper, NotebookPen, Plug, Settings,
-  Sunrise, TrendingUp, Video, Workflow, Wrench, type LucideIcon,
+  Sunrise, TrendingUp, UsersRound, Video, Workflow, Wrench, type LucideIcon,
 } from "lucide-react";
 import type { BadgeKey } from "@/lib/ui/navBadges";
 
@@ -43,6 +43,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/autopilot/automations", label: "Automations", Icon: Workflow, matchPrefix: true },
       { href: "/autopilot/inbox", label: "Inbox", Icon: Inbox, matchPrefix: true, badge: "inbox" },
+      { href: "/autopilot/employees", label: "Employees", Icon: UsersRound, matchPrefix: true },
       { href: "/autopilot/connections", label: "Connections", Icon: Plug, matchPrefix: true },
       { href: "/autopilot/fixes", label: "Fixes", Icon: Wrench, matchPrefix: true, badge: "fixes" },
       { href: "/autopilot/value", label: "Value", Icon: TrendingUp, matchPrefix: true },

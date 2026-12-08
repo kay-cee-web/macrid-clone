@@ -12,7 +12,9 @@ import { PERIODS, changeFrom, rangeFor, type Period } from "@/lib/autopilot/peri
 import { fetchValue } from "@/services/automationValue";
 import type { ValueReport } from "@/types/automationValue";
 
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
+/** "US$1,234.50": the handoff's money format, US dollars with two decimals. */
+const money = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usd = { format: (value: number) => `US$${money.format(value)}` };
 const hours = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
 
 function toStats({ current: now, previous: before }: ValueReport): Stat[] {

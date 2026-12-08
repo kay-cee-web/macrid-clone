@@ -8,7 +8,7 @@ import { HairlineGrid } from "@/components/ui/HairlineGrid";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { TileGrid } from "@/components/ui/TileGrid";
 import { CATEGORIES } from "@/data/ideas";
-import { useAgents } from "@/hooks/useAgents";
+import { useListedAgents } from "@/hooks/useListedAgents";
 import { useCreateAgent } from "@/hooks/useCreateAgent";
 import { categoryOf } from "@/lib/agents/category";
 import { DEFAULT_SORT, filterAgents, sortAgents, type AgentSort } from "@/lib/agents/sort";
@@ -28,7 +28,7 @@ function Layout({ view, count, children }: { view: CatalogView; count: number; c
 }
 
 export function AgentsCatalog() {
-  const { agents, status, error, reload } = useAgents();
+  const { agents, status, error, reload } = useListedAgents();
   const { create, creating } = useCreateAgent();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<AgentSort>(DEFAULT_SORT);
