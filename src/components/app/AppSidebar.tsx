@@ -23,7 +23,8 @@ type AppSidebarProps = {
 export function AppSidebar({ onNavigate, onCollapse }: AppSidebarProps) {
   const badges = useNavBadges();
   return (
-    <div className="flex h-full flex-col gap-5 overflow-y-auto px-3 py-4">
+    // `relative` keeps absolute descendants (the badges' sr-only labels) clipped by this scroll box.
+    <div className="relative flex h-full flex-col gap-5 overflow-y-auto px-3 py-4">
       <div className="flex items-center justify-between gap-2">
         <Link href="/" onClick={onNavigate} className="px-2 py-1" aria-label="Agents home">
           <Logo className="h-9" />

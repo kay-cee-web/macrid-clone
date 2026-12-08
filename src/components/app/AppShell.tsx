@@ -71,7 +71,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <AppSidebar onNavigate={close} />
       </aside>
 
-      <main id="app-main" className="min-h-0 min-w-0 flex-1 overflow-y-auto lg:h-dvh">
+      {/* `relative`: a scroll box clips only what's positioned inside it. Without it, any absolute
+          descendant (every `sr-only` label) is placed against the page instead, and on a short
+          window it stretches the document, adding a blank band and a second scrollbar. */}
+      <main id="app-main" className="relative min-h-0 min-w-0 flex-1 overflow-y-auto lg:h-dvh">
         {children}
       </main>
 
