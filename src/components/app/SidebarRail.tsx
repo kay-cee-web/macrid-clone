@@ -6,10 +6,11 @@ import { PanelLeftOpen } from "lucide-react";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { IconButton } from "@/components/ui/IconButton";
 import { MAIN_NAV, NAV_GROUPS, SETTINGS_NAV, type NavItem } from "@/data/nav";
+import { useNavBadges } from "@/hooks/useNavBadges";
 import { cn } from "@/lib/cn";
 import { isActivePath } from "@/lib/ui/nav";
 
-function RailLink({ item, active }: { item: NavItem; active: boolean }) {
+function RailLink({ item, active, count }: { item: NavItem; active: boolean; count?: number | null }) {
   const { href, label, Icon } = item;
   return (
     <Link
@@ -18,11 +19,12 @@ function RailLink({ item, active }: { item: NavItem; active: boolean }) {
       title={label}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "grid size-10 place-items-center rounded-xl text-ink transition-colors [&_svg]:size-4.5",
+        "relative grid size-10 place-items-center rounded-xl text-ink transition-colors [&_svg]:size-4.5",
         active ? "bg-raised" : "text-muted hover:bg-raised/70 hover:text-ink",
       )}
     >
       <Icon />
+      {Boolean(count) && <span role="img" aria-label={`${count} waiting`} className="absolute right-1.5 top-1.5 size-2 rounded-full bg-accent" />}
     </Link>
   );
 }
@@ -30,6 +32,7 @@ function RailLink({ item, active }: { item: NavItem; active: boolean }) {
 /** The collapsed sidebar: the open button, then each section as an icon. */
 export function SidebarRail({ onExpand }: { onExpand: () => void }) {
   const pathname = usePathname();
+  const badges = useNavBadges();
   return (
     <div className="flex h-full flex-col items-center gap-5 py-4">
       <div className="grid gap-1">
@@ -46,7 +49,8 @@ export function SidebarRail({ onExpand }: { onExpand: () => void }) {
       {NAV_GROUPS.map((group) => (
         <nav key={group.label} aria-label={group.label} className="grid gap-1 border-t border-line pt-4">
           {group.items.map((item) => (
-            <RailLink key={item.href} item={item} active={isActivePath(pathname, item.href, item.matchPrefix)} />
+            <RailLink key={item.href} item={item} active={isActivePath(pathname, item.href, item.matchPrefix)}
+              count={item.badge && badges[item.badge]} />
           ))}
         </nav>
       ))}

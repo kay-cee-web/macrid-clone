@@ -1,4 +1,8 @@
-import { ClipboardList, Cpu, Database, House, Inbox, LayoutGrid, ListOrdered, MailCheck, Newspaper, NotebookPen, Plug, Settings, Sunrise, Video, type LucideIcon } from "lucide-react";
+import {
+  ClipboardList, Cpu, Database, House, Inbox, LayoutGrid, ListOrdered, MailCheck, Newspaper, NotebookPen, Plug, Settings,
+  Sunrise, TrendingUp, Video, Workflow, Wrench, type LucideIcon,
+} from "lucide-react";
+import type { BadgeKey } from "@/lib/ui/navBadges";
 
 export type NavItem = {
   href: string;
@@ -6,6 +10,8 @@ export type NavItem = {
   Icon: LucideIcon;
   /** Also active on nested routes (/records/customers under /records). */
   matchPrefix?: boolean;
+  /** A waiting count shown beside it (`lib/ui/navBadges.ts`). */
+  badge?: BadgeKey;
 };
 
 /** The app's sections, in sidebar order. */
@@ -35,15 +41,18 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Autopilot",
     items: [
-      { href: "/autopilot/inbox", label: "Inbox", Icon: Inbox, matchPrefix: true },
+      { href: "/autopilot/automations", label: "Automations", Icon: Workflow, matchPrefix: true },
+      { href: "/autopilot/inbox", label: "Inbox", Icon: Inbox, matchPrefix: true, badge: "inbox" },
       { href: "/autopilot/connections", label: "Connections", Icon: Plug, matchPrefix: true },
+      { href: "/autopilot/fixes", label: "Fixes", Icon: Wrench, matchPrefix: true, badge: "fixes" },
+      { href: "/autopilot/value", label: "Value", Icon: TrendingUp, matchPrefix: true },
     ],
   },
   {
     label: "Customers & campaigns",
     items: [
       { href: "/customers/forms", label: "Forms", Icon: ClipboardList, matchPrefix: true },
-      { href: "/customers/replies", label: "Replies", Icon: MailCheck, matchPrefix: true },
+      { href: "/customers/replies", label: "Replies", Icon: MailCheck, matchPrefix: true, badge: "replies" },
       { href: "/customers/sequences", label: "Sequences", Icon: ListOrdered, matchPrefix: true },
       { href: "/customers/newsletters", label: "Newsletters & one-sends", Icon: Newspaper, matchPrefix: true },
     ],

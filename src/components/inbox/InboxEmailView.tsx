@@ -14,6 +14,7 @@ import { useAsync } from "@/hooks/useAsync";
 import { formatDateTime } from "@/lib/format";
 import { categoryLabels } from "@/lib/inbox/assistant";
 import { plainText } from "@/lib/inbox/text";
+import { refreshNavBadges } from "@/lib/ui/navBadges";
 import { fetchInboxEmail } from "@/services/inbox";
 import { fetchInboxAssistant } from "@/services/inboxAssistant";
 import { EmailTriage } from "./EmailTriage";
@@ -109,7 +110,10 @@ export function InboxEmailView({ id }: { id: string }) {
           <ReplyEditor
             key={`${item.draftSubject}\u0000${item.draftBody}`}
             email={item}
-            onDone={() => router.push(INBOX_HREF)}
+            onDone={() => {
+              void refreshNavBadges();
+              router.push(INBOX_HREF);
+            }}
             onRewritten={email.reload}
           />
         )}

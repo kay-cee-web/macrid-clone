@@ -784,16 +784,16 @@ Tick these off as they ship. Suggested order: the connect pages first (they unbl
 - [ ] Sidebar groups Autopilot and Customers & campaigns, with badges
 - [x] Connections page: three app cards with Connect, the ?connected / ?connect\_error landing, usage, Disconnect, "Use an API key instead"
 - [x] Connections page: Connect any API list, form, test, notes
-- [ ] Automations list with Describe box and Suggested strip
-- [ ] New automation (chat + plan + flow chart, Test, Turn on, webhook URL)
-- [ ] Automation detail (chart with step stats, Change it, Runs, Versions, Plan, error banner)
-- [ ] Run detail with polling and Replay
-- [ ] Fixes
-- [ ] Value
-- [ ] Flow chart component (all step types including http and condition branches)
-- [ ] Trigger forms for email.received and email.sorted in the builder
+- [x] Automations list with Describe box and Suggested strip
+- [x] New automation (chat + plan + flow chart, Test, Turn on, webhook URL)
+- [x] Automation detail (chart with step stats, Change it, Runs, Versions, Plan, error banner)
+- [x] Run detail with polling and Replay
+- [x] Fixes
+- [x] Value
+- [x] Flow chart component (all step types including http and condition branches)
+- [x] Trigger forms for email.received and email.sorted in the builder
 - [ ] Employees: Lindy-style hire grid with missing-connection buttons, list, detail, Run shift now, Let go
-- [ ] Suggestions full list with tabs and Look now
+- [x] Suggestions full list with tabs and Look now
 - [x] Bell, Notifications page, Settings › Notifications
 - [x] Inbox assistant setup per mailbox
 - [x] Inbox list, filters, stats card, email detail with Send / Rewrite / Category / No reply needed

@@ -6,6 +6,7 @@ import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { IconButton } from "@/components/ui/IconButton";
 import { Logo } from "@/components/ui/Logo";
 import { MAIN_NAV, NAV_GROUPS } from "@/data/nav";
+import { useNavBadges } from "@/hooks/useNavBadges";
 import { FavoriteAgents } from "./FavoriteAgents";
 import { NavLink } from "./NavLink";
 import { RecentAgents } from "./RecentAgents";
@@ -20,6 +21,7 @@ type AppSidebarProps = {
 };
 
 export function AppSidebar({ onNavigate, onCollapse }: AppSidebarProps) {
+  const badges = useNavBadges();
   return (
     <div className="flex h-full flex-col gap-5 overflow-y-auto px-3 py-4">
       <div className="flex items-center justify-between gap-2">
@@ -50,8 +52,8 @@ export function AppSidebar({ onNavigate, onCollapse }: AppSidebarProps) {
       {NAV_GROUPS.map((group) => (
         <nav key={group.label} aria-label={group.label} className="grid gap-1">
           <span className="px-3 pb-1 text-sm text-muted">{group.label}</span>
-          {group.items.map(({ href, label, Icon, matchPrefix }) => (
-            <NavLink key={href} href={href} icon={<Icon />} matchPrefix={matchPrefix} onNavigate={onNavigate}>
+          {group.items.map(({ href, label, Icon, matchPrefix, badge }) => (
+            <NavLink key={href} href={href} icon={<Icon />} matchPrefix={matchPrefix} onNavigate={onNavigate} badge={badge && badges[badge]}>
               {label}
             </NavLink>
           ))}
