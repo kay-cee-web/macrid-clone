@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftOpen } from "lucide-react";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { IconButton } from "@/components/ui/IconButton";
 import { MAIN_NAV, SETTINGS_NAV, type NavItem } from "@/data/nav";
 import { cn } from "@/lib/cn";
@@ -31,9 +32,12 @@ export function SidebarRail({ onExpand }: { onExpand: () => void }) {
   const pathname = usePathname();
   return (
     <div className="flex h-full flex-col items-center gap-5 py-4">
-      <IconButton label="Open sidebar" onClick={onExpand} className="size-10 rounded-xl">
-        <PanelLeftOpen />
-      </IconButton>
+      <div className="grid gap-1">
+        <IconButton label="Open sidebar" onClick={onExpand} className="size-10 rounded-xl">
+          <PanelLeftOpen />
+        </IconButton>
+        <NotificationBell />
+      </div>
       <nav aria-label="Agents" className="grid gap-1">
         {MAIN_NAV.map((item) => (
           <RailLink key={item.href} item={item} active={isActivePath(pathname, item.href, item.matchPrefix)} />

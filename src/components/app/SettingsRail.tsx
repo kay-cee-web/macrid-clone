@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { CreditCard, KeyRound, Palette, UserRound, Users, type LucideIcon } from "lucide-react";
+import { Bell, CreditCard, KeyRound, Palette, UserRound, Users, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { initialsOf } from "@/lib/format";
 import type { User } from "@/types/auth";
 
-export type SectionId = "workspace" | "members" | "plan" | "keys" | "personal" | "appearance";
+export type SectionId = "workspace" | "members" | "plan" | "keys" | "personal" | "notifications" | "appearance";
 
-export const SECTION_IDS: SectionId[] = ["workspace", "members", "plan", "keys", "personal", "appearance"];
+export const SECTION_IDS: SectionId[] = ["workspace", "members", "plan", "keys", "personal", "notifications", "appearance"];
 
 export const sectionHref = (id: SectionId) => `/settings?section=${id}`;
 
@@ -28,6 +28,7 @@ const GROUPS: { heading: string; items: Item[] }[] = [
     heading: "Account",
     items: [
       { id: "personal", label: "Personal settings", Icon: UserRound },
+      { id: "notifications", label: "Notifications", Icon: Bell },
       { id: "appearance", label: "Appearance", Icon: Palette },
     ],
   },

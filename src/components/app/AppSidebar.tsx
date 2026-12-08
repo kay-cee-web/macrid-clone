@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PanelLeftClose } from "lucide-react";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { IconButton } from "@/components/ui/IconButton";
 import { Logo } from "@/components/ui/Logo";
 import { MAIN_NAV } from "@/data/nav";
@@ -25,10 +26,14 @@ export function AppSidebar({ onNavigate, onCollapse }: AppSidebarProps) {
         <Link href="/" onClick={onNavigate} className="px-2 py-1" aria-label="Agents home">
           <Logo className="h-9" />
         </Link>
+        {/* Desktop only: on phones the header carries the bell, and the drawer's close button sits here. */}
         {onCollapse && (
-          <IconButton label="Close sidebar" onClick={onCollapse} className="size-10 rounded-xl">
-            <PanelLeftClose />
-          </IconButton>
+          <div className="flex items-center gap-1">
+            <NotificationBell />
+            <IconButton label="Close sidebar" onClick={onCollapse} className="size-10 rounded-xl">
+              <PanelLeftClose />
+            </IconButton>
+          </div>
         )}
       </div>
 
