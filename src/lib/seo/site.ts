@@ -28,6 +28,8 @@ export const PRIVATE_PATHS = [
   "/notes",
   "/forgot-password",
   "/email-verify",
+  // The unsubscribe page acts on arrival, so no crawler should ever load it.
+  "/api",
 ] as const;
 
 export const NOINDEX: Metadata["robots"] = { index: false, follow: false };

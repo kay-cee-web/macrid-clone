@@ -8,7 +8,6 @@ import { disconnectGoogleService } from "./googleConnectors";
 import { removeAllMailboxes } from "./mailboxes";
 import { deletePaymentConnection } from "./payments";
 import { createMailAccount, createSmsSender, removeAllMailAccounts, removeAllSmsSenders } from "./senders";
-import { disconnectSocialAccount } from "./social";
 import { disconnectWorkTool } from "./workTools";
 
 /**
@@ -57,7 +56,6 @@ export async function savePlatformKeys(patch: Record<string, string>, fallback: 
 const DELETE_BY_ID: Partial<Record<NonNullable<Connector["store"]>, (id: string, name: string) => Promise<string>>> = {
   payments: deletePaymentConnection,
   email_platforms: disconnectEmailPlatform,
-  social: disconnectSocialAccount,
   work_tools: disconnectWorkTool,
 };
 
@@ -87,8 +85,8 @@ export async function disconnectConnector(connector: Connector, connection: Conn
   if (connector.googleService) return disconnectGoogleService(connector.googleService, connector.name);
   // A store that deletes one row by id, on its own route. The id has to have
   // come from that route: the leftover reader's ids belong to another table and
-  // would hit the wrong row, and its keys aren't connectors at all — a social
-  // account sent to DELETE /connectors/{key} answers "Unknown connector."
+  // would hit the wrong row, and its keys aren't connectors at all — sent to
+  // DELETE /connectors/{key}, they answer "Unknown connector."
   const deleteRow = connector.store ? DELETE_BY_ID[connector.store] : undefined;
   if (deleteRow) {
     if (connection.owner !== connector.store) {

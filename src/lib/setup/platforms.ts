@@ -9,7 +9,7 @@ import type { Connections } from "@/types/connector";
  * missing  nothing connected, so the agent can draft but not do it
  * attention connected but broken (expired token, revoked password…); treated as missing
  * unknown  no endpoint says (WhatsApp Business); never blocks
- * planned  no connector exists yet (LinkedIn, Slack…); never blocks either
+ * planned  no connector exists yet; never blocks either
  */
 export type SetupState = "ready" | "shared" | "missing" | "attention" | "unknown" | "planned";
 /** `connector` stands for the platform on cards: the connected one, else the usual one. */
@@ -91,9 +91,6 @@ const MENTIONS: [PlatformId, RegExp][] = [
   ["jira", /\bjira\b/i],
   ["github", /\bgithub\b/i],
   ["shopify", /\bshopify\b/i],
-  ["linkedin", /\blinked\s?in\b/i],
-  ["instagram", /\binstagram\b/i],
-  ["tiktok", /\btik\s?tok\b/i],
 ];
 
 export const platformsMentioned = (text: string): PlatformId[] =>

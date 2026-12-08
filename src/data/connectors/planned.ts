@@ -5,13 +5,13 @@ import type { Connector } from "@/types/connector";
  * even one that fails. Plugins lists them under "Others", where Connect toasts
  * "work in progress" rather than opening a form that can't submit. A platform
  * whose routes exist but don't work yet does **not** belong here: build it
- * properly so its errors surface, the way `social.ts` does. Building one of
- * these means giving it its real `category`, `auth` and routes, like the rest.
+ * properly so its errors surface. Building one of these means giving it its
+ * real `category`, `auth` and routes, like the rest.
  */
 export const PLANNED_CONNECTORS: Connector[] = [
-  // LinkedIn, X, Instagram and TikTok moved to `social.ts`: the backend has
-  // routes for them now, so they have their own section. They stay `planned`
-  // there until a consent flow exists to click.
+  // LinkedIn, X, Instagram and TikTok had their own Social section until the
+  // backend removed /social/* (handoff 2026-12-07): posting goes through
+  // Creativeklux now, so they're gone rather than shelved here.
   //
   // Slack, Telegram channels, Jira, GitHub and Shopify moved to `workTools.ts`
   // and went live the same day: their own group, Work tools, with real key

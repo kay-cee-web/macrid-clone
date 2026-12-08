@@ -8,7 +8,7 @@ import type { ChannelProvider } from "./channel";
  */
 export type ConnectorCategory =
   | "google" | "microsoft" | "mailbox" | "messaging" | "payments" | "sending" | "prospect" | "email_platform"
-  | "social" | "work" | "planned";
+  | "work" | "planned";
 
 /**
  * oauth     consent popup via the connector's `connect` route
@@ -63,7 +63,7 @@ export type Connector = {
    * mail_accounts, sms_senders and mailboxes can hold several, so they are
    * added one by one; disconnecting removes them all.
    */
-  store?: "platform_apis" | "mail_accounts" | "sms_senders" | "mailboxes" | "payments" | "email_platforms" | "social" | "work_tools";
+  store?: "platform_apis" | "mail_accounts" | "sms_senders" | "mailboxes" | "payments" | "email_platforms" | "work_tools";
   optional?: boolean;
 };
 

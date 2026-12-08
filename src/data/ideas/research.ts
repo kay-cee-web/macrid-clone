@@ -18,7 +18,7 @@ export const RESEARCH: Idea[] = [
   },
   {
     title: "Competitor comparison",
-    platforms: ["facebook", "linkedin"],
+    platforms: ["facebook"],
     description: "Every month, research my competitors on pricing and features and return a comparison table showing where I win and where I lose.",
   },
   {

@@ -2,13 +2,12 @@ import { CONNECTORS } from "@/data/connectors";
 import { SIGNS_WITH_KEY } from "@/data/connectors/payments";
 import type { EmailPlatformConnection } from "@/types/emailPlatform";
 import type { PaymentConnection } from "@/types/payment";
-import type { SocialAccount } from "@/types/social";
 import type { WorkToolConnection } from "@/types/workTool";
 import { writer, type State } from "./ownedState";
 
 /**
  * The groups that are somebody else's account rather than a credential of ours:
- * a payment provider, an email platform, a social profile. Each reads one
+ * a payment provider, an email platform, a work tool. Each reads one
  * dedicated route and is the last word on its own connectors, following the two
  * rules in `ownedState.ts` — write every connector you own, and stamp `owner`.
  */
@@ -62,11 +61,6 @@ export function applyEmailPlatforms(state: State, connections: EmailPlatformConn
 }
 
 /**
- * GET /social/accounts. One card per platform, standing for its first profile;
- * the ad account that rides along on the same grant is read-only and gets no
- * card. A profile whose token expired needs attention.
- */
-/**
  * GET /work-tools. One card per tool, standing for its first connection.
  *
  * Only a reported `problem` puts a card on Needs attention. A watcher with no
@@ -87,25 +81,6 @@ export function applyWorkTools(state: State, connections: WorkToolConnection[]) 
       status: first.problem ? "attention" : "connected",
       recordId: first.id,
       detail: first.problem || first.account || reports,
-    });
-  }
-}
-
-export function applySocialAccounts(state: State, accounts: SocialAccount[]) {
-  const set = writer(state, "social");
-  const profiles = accounts.filter((account) => account.kind === "social");
-  for (const connector of CONNECTORS.filter((c) => c.store === "social")) {
-    const mine = profiles.filter((account) => account.platform === connector.key);
-    const first = mine[0];
-    if (!first) {
-      set(connector.key, { status: "disconnected", recordId: null, detail: "" });
-      continue;
-    }
-    const more = mine.length > 1 ? ` +${mine.length - 1} more` : "";
-    set(connector.key, {
-      status: first.problem ? "attention" : "connected",
-      recordId: first.id,
-      detail: first.problem || `${first.name}${more}`,
     });
   }
 }

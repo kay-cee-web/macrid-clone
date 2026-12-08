@@ -3,7 +3,7 @@ import type { Idea } from "@/types/idea";
 export const PROSPECTING: Idea[] = [
   {
     title: "Weekly prospect run",
-    platforms: ["google_maps", "linkedin"],
+    platforms: ["google_maps"],
     description: "Every Monday, search my niche and area, score the businesses I could sell to, and file the best of them into a fresh list.",
   },
   {
@@ -13,7 +13,7 @@ export const PROSPECTING: Idea[] = [
   },
   {
     title: "Decision-maker lookup",
-    platforms: ["linkedin"],
+    platforms: [],
     description: "For every company I capture, find the owner or marketing lead and attach their profile to the customer record.",
   },
   {

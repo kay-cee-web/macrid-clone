@@ -7,8 +7,6 @@ const TABS: RouteTab[] = [
   { href: "/records/appointments", label: "Appointments" },
   { href: "/records/campaigns", label: "Campaigns", matchPrefix: true },
   { href: "/records/schedules", label: "Schedules" },
-  { href: "/records/social", label: "Social media" },
-  { href: "/records/ads", label: "Ads" },
   { href: "/records/payments", label: "Payments" },
   { href: "/records/media", label: "Media studio" },
 ];
@@ -21,7 +19,7 @@ export function RecordsHeader() {
       <div className="grid gap-2">
         <h1 className="font-sans text-2xl font-normal tracking-normal text-ink">Records</h1>
         <p className="max-w-[62ch] text-sm text-muted">
-          What your agents have built and run: customers, campaigns, schedules, posts, ads, payments and media, alongside
+          What your agents have built and run: customers, campaigns, schedules, payments and media, alongside
           anything added in Dexisphere.
         </p>
       </div>

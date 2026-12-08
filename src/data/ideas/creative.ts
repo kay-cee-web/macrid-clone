@@ -4,7 +4,7 @@ import type { Idea } from "@/types/idea";
 export const CREATIVE: Idea[] = [
   {
     title: "Social content per platform",
-    platforms: ["facebook", "linkedin"],
+    platforms: ["facebook"],
     description: "When I give you a campaign goal and a platform, draft the post ideas, hooks and captions in my brand voice and hold them for approval.",
   },
   {
@@ -38,7 +38,7 @@ export const CREATIVE: Idea[] = [
   },
   {
     title: "Weekly post queue",
-    platforms: ["facebook", "linkedin"],
+    platforms: ["facebook"],
     description: "Every Monday, draft the week's posts from what I'm working on and hold them for me to approve.",
   },
   {

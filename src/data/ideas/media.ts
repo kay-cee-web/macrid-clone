@@ -67,7 +67,7 @@ export const MEDIA: Idea[] = [
   {
     title: "Upload to YouTube",
     blocked: "a way to upload to YouTube",
-    platforms: ["youtube"],
+    platforms: [],
     description: "When a video and its description are ready, upload it to my channel at the time I pick.",
   },
 ];

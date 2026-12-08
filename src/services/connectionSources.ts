@@ -1,7 +1,7 @@
 import { isAxiosError } from "axios";
 import { api } from "@/lib/api/client";
 import { assertEnvelope, extractApiError } from "@/lib/api/errors";
-import { applyEmailPlatforms, applyPayments, applySocialAccounts, applyWorkTools } from "@/lib/connections/ownedAccounts";
+import { applyEmailPlatforms, applyPayments, applyWorkTools } from "@/lib/connections/ownedAccounts";
 import {
   applyGoogleServices, applyMailAccounts, applyMailboxes, applyPlatformRows, applySmsSenders,
 } from "@/lib/connections/ownedState";
@@ -12,7 +12,6 @@ import { fetchGoogleServices } from "./googleConnectors";
 import { fetchMailboxes } from "./mailboxes";
 import { fetchPaymentConnectionsWithWebhooks } from "./payments";
 import { fetchMailAccounts, fetchSmsSenders } from "./senders";
-import { fetchSocialAccounts } from "./social";
 import { fetchWorkTools } from "./workTools";
 
 /**
@@ -29,7 +28,7 @@ import { fetchWorkTools } from "./workTools";
  * that *fails* leaves whatever /connectors said, rather than blanking the
  * section, and says why in `problems`.
  *
- * Adding a group — /social next — is one entry here and one applier.
+ * Adding a group is one entry here and one applier.
  */
 type State = Record<string, ConnectionState>;
 
@@ -47,9 +46,6 @@ async function readPlatformKeys() {
 
 const GROUPS: Group[] = [
   group("email platforms", fetchEmailPlatforms, applyEmailPlatforms),
-  // Answers 500 until the backend deploys DexiSocialController, which shows up
-  // on the Plugins page as a problem rather than being swallowed.
-  group("social accounts", fetchSocialAccounts, applySocialAccounts),
   group("payment accounts", fetchPaymentConnectionsWithWebhooks, applyPayments),
   group("work tools", fetchWorkTools, applyWorkTools),
   group("mailboxes", fetchMailboxes, applyMailboxes),

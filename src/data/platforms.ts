@@ -5,12 +5,9 @@
  */
 export const PLATFORMS = {
   google_maps: { name: "Google Maps", connectors: ["google_places"] },
-  linkedin: { name: "LinkedIn", connectors: ["linkedin"] },
   facebook: { name: "Facebook", connectors: ["facebook"] },
-  x: { name: "X", connectors: ["x"] },
-  instagram: { name: "Instagram", connectors: ["instagram"] },
-  tiktok: { name: "TikTok", connectors: ["tiktok"] },
-  youtube: { name: "YouTube", connectors: ["youtube"] },
+  // No LinkedIn, X, Instagram, TikTok or YouTube: the backend dropped its own
+  // social connectors (handoff 2026-12-07). Posting goes through Creativeklux.
   /** Posting to a channel the user runs, not the agent's own Telegram chat channel. */
   telegram: { name: "Telegram", connectors: ["telegram_channel"] },
   google_business: { name: "Google Business", connectors: ["gbp"] },
