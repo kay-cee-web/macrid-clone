@@ -455,7 +455,7 @@ In this order: removals first, then the screens users touch most.
 - [x] Stop and remove anything built from the old doc: Autopilot pages, Employees, Connections page, bell, Inbox page, Customers & campaigns group
 - [x] Records: remove the Social media and Ads tabs and their calls
 - [x] Briefing: render `draft` and `actions` on Needs you items; suggestions in Worth knowing; reload with `?refresh=1` after each action
-- [ ] Workbench › Workflows: role cards with Ready / Partly and the fix button; the set-up dialog
+- [x] Workbench › Workflows: role cards with Ready / Partly and the fix button; the set-up dialog
 - [ ] Agent hub: role tag and "Runs …" line
 - [ ] Agent › Workflows: list with when, status, Run now, on/off, delete, and the steps and history fold
 - [ ] Connectors: the "Netsprin apps & APIs" group, popup connect, usage line, Disconnect, Any API manager; Netsprin apps in "Connectors that could help"

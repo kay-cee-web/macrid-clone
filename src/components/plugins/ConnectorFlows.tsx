@@ -114,11 +114,19 @@ export function ConnectorFlowsProvider({ connections, onChanged, agentId, childr
   );
 }
 
-/** For idea cards: the workspace's shared connections, read again after every change. */
-export function WorkspaceConnectorFlows({ children }: { children: ReactNode }) {
+/**
+ * For idea and role cards: the workspace's shared connections, read again after
+ * every change. `onChanged` runs after that, for anything else the connection
+ * decides (a role card's `missing`).
+ */
+export function WorkspaceConnectorFlows({ children, onChanged }: { children: ReactNode; onChanged?: () => void }) {
   const connections = useWorkspaceConnections();
+  const changed = () => {
+    void refreshSetup();
+    onChanged?.();
+  };
   return (
-    <ConnectorFlowsProvider connections={connections} onChanged={() => void refreshSetup()}>
+    <ConnectorFlowsProvider connections={connections} onChanged={changed}>
       {children}
     </ConnectorFlowsProvider>
   );

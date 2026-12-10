@@ -1,20 +1,20 @@
 "use client";
 
 import { Input } from "@/components/ui/Input";
-import { DAYS } from "@/data/employees";
+import { DAYS } from "@/data/roles";
 import { cn } from "@/lib/cn";
-import type { EmployeeSchedule } from "@/types/employee";
+import type { RoleSchedule } from "@/types/workbenchRole";
 
 type ScheduleFieldProps = {
   id: string;
-  value: EmployeeSchedule;
-  onChange: (next: EmployeeSchedule) => void;
+  value: RoleSchedule;
+  onChange: (next: RoleSchedule) => void;
   error?: string;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Shift days as Mon–Sun chips and a start time, in the owner's own time zone. */
+/** Run days as Mon–Sun toggles and a time, in the owner's own time zone. */
 export function ScheduleField({ id, value, onChange, error }: ScheduleFieldProps) {
   const toggle = (day: number) => {
     const days = value.days.includes(day) ? value.days.filter((d) => d !== day) : [...value.days, day].sort((a, b) => a - b);
@@ -23,7 +23,7 @@ export function ScheduleField({ id, value, onChange, error }: ScheduleFieldProps
 
   return (
     <fieldset className="grid gap-2">
-      <legend className="pb-1 text-sm font-medium text-ink">Shifts</legend>
+      <legend className="pb-1 text-sm font-medium text-ink">Days and time</legend>
       <div className="flex flex-wrap items-center gap-1.5">
         {DAYS.map((day) => {
           const on = value.days.includes(day.value);
@@ -42,7 +42,7 @@ export function ScheduleField({ id, value, onChange, error }: ScheduleFieldProps
             </button>
           );
         })}
-        <label htmlFor={`${id}-time`} className="sr-only">Start time</label>
+        <label htmlFor={`${id}-time`} className="sr-only">Time</label>
         <Input
           id={`${id}-time`}
           type="time"
