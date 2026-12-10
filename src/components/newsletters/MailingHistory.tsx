@@ -22,6 +22,8 @@ const KINDS = [
 ];
 
 type MailingHistoryProps = {
+  /** Show only issues or only one-sends, without the chips. */
+  kind?: "newsletter" | "one_send";
   newsletters: Newsletter[];
   /** Bump to read again after the editor saved or sent. */
   refreshKey: number;
@@ -29,8 +31,9 @@ type MailingHistoryProps = {
 };
 
 /** Every issue and one-send, newest first, filtered and paged on the server. */
-export function MailingHistory({ newsletters, refreshKey, onEdit }: MailingHistoryProps) {
-  const [kind, setKind] = useState("");
+export function MailingHistory({ kind: fixed, newsletters, refreshKey, onEdit }: MailingHistoryProps) {
+  const [chosen, setKind] = useState("");
+  const kind = fixed ?? chosen;
   const [page, setPage] = useState(1);
   const [busy, setBusy] = useState("");
   const [removing, setRemoving] = useState<Mailing | null>(null);
@@ -59,7 +62,7 @@ export function MailingHistory({ newsletters, refreshKey, onEdit }: MailingHisto
 
   return (
     <div className="grid gap-3">
-      <FilterChips label="Show" value={kind} items={KINDS} onChange={(next) => { setKind(next); setPage(1); }} />
+      {!fixed && <FilterChips label="Show" value={kind} items={KINDS} onChange={(next) => { setKind(next); setPage(1); }} />}
       {list.status === "loading" ? (
         <div className="grid gap-2">{[0, 1, 2].map((n) => <Skeleton key={n} className="h-14 rounded-[14px]" />)}</div>
       ) : list.status === "error" ? (

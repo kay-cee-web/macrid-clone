@@ -11,12 +11,12 @@ import { useAsync } from "@/hooks/useAsync";
 import { fetchSequence } from "@/services/sequences";
 import { SequenceWorkspace } from "./SequenceWorkspace";
 
-/** `/customers/sequences/{id}`, or `/new` (id null): loads the sequence, then hands it to the builder. */
+/** `/records/campaigns/sequences/{id}`, or `/new` (id null): loads the sequence, then hands it to the builder. */
 export function SequenceDetailView({ id }: { id: string | null }) {
   const sequence = useAsync(() => (id ? fetchSequence(id) : Promise.resolve(null)), [id], "Could not open that sequence");
 
   return (
-    <div className="mx-auto grid w-full max-w-4xl content-start gap-6 px-4 pb-16 pt-6 sm:px-6">
+    <div className="grid w-full max-w-4xl content-start gap-6">
       <Link href={SEQUENCES_HREF} className={buttonStyles({ variant: "ghost", size: "sm", className: "-ml-2 w-fit gap-1.5" })}>
         <ArrowLeft className="size-4" aria-hidden />
         Sequences

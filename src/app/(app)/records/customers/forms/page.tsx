@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo/site";
 export const metadata: Metadata = pageMetadata({
   title: "Forms",
   description: "Forms that turn every submission into a scored customer with a reply drafted.",
-  path: "/customers/forms",
+  path: "/records/customers/forms",
 });
 
 export default function FormsPage() {

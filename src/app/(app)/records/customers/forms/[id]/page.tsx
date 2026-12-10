@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({ title: "Form", description: "Connect a form and see what it captured." });
 
-export default async function FormPage({ params }: PageProps<"/customers/forms/[id]">) {
+export default async function FormPage({ params }: PageProps<"/records/customers/forms/[id]">) {
   const { id } = await params;
   return <FormDetailView id={id} />;
 }

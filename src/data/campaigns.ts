@@ -2,15 +2,22 @@ import { ClipboardList, FileInput, Globe, ListChecks, MessageSquareText, Webhook
 import type { PillTone } from "@/components/ui/Pill";
 
 /**
- * Words, colours and routes for Customers & campaigns (handoff 2026-12-07).
- * The paths are the handoff's; notification links point at them.
+ * Words, colours and routes for forms, sequences, newsletters and one-sends.
+ * Since handoff v2 (2026-12-09) they live in Records: the forms manager under
+ * Customers, the rest as Campaigns sub-tabs. The old `/customers/*` paths
+ * redirect here (`app/(app)/customers/[...rest]`).
  */
-export const FORMS_HREF = "/customers/forms";
-export const SEQUENCES_HREF = "/customers/sequences";
-export const NEWSLETTERS_HREF = "/customers/newsletters";
+export const FORMS_HREF = "/records/customers/forms";
+/** A Records › Campaigns sub-tab. */
+export const campaignsTabHref = (tab: string) => `/records/campaigns?tab=${encodeURIComponent(tab)}`;
+export const SEQUENCES_HREF = campaignsTabHref("sequences");
+export const NEWSLETTERS_HREF = campaignsTabHref("newsletters");
+export const ONE_SENDS_HREF = campaignsTabHref("one-sends");
+const SEQUENCE_BASE = "/records/campaigns/sequences";
+export const NEW_SEQUENCE_HREF = `${SEQUENCE_BASE}/new`;
 
 export const formHref = (id: string) => `${FORMS_HREF}/${encodeURIComponent(id)}`;
-export const sequenceHref = (id: string) => `${SEQUENCES_HREF}/${encodeURIComponent(id)}`;
+export const sequenceHref = (id: string) => `${SEQUENCE_BASE}/${encodeURIComponent(id)}`;
 
 type Label = { label: string; tone: PillTone };
 
@@ -37,6 +44,9 @@ export const scoreLabel = lookup({
   medium: { label: "Medium", tone: "warn" },
   low: { label: "Low", tone: "neutral" },
 });
+
+/** The handoff's capture statuses, in its order; the From forms filter offers these. */
+export const CAPTURE_STATUSES = ["new", "scored", "awaiting_approval", "replied", "no_reply", "duplicate", "invalid", "failed"];
 
 export const captureStatus = lookup({
   new: { label: "New", tone: "neutral" },

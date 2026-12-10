@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 export const metadata: Metadata = pageMetadata({
   title: "Campaigns",
-  description: "Email, SMS and WhatsApp campaigns in your workspace, with their results.",
+  description: "Email campaigns, sequences, newsletters, one-sends, SMS and WhatsApp in your workspace.",
   path: "/records/campaigns",
 });
 

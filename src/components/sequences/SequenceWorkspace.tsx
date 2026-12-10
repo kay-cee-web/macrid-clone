@@ -46,7 +46,7 @@ export function SequenceWorkspace({ initial }: { initial: Sequence | null }) {
     <div className="grid gap-6">
       <header className="flex flex-wrap items-center gap-3">
         <div className="grid min-w-0 flex-1 gap-1">
-          <h1 className="truncate font-sans text-2xl font-normal tracking-normal text-ink">{form.draft.name || "New sequence"}</h1>
+          <h2 className="truncate font-sans text-2xl font-normal tracking-normal text-ink">{form.draft.name || "New sequence"}</h2>
           {sequence && (
             <span className="flex flex-wrap items-center gap-2 font-mono text-xs text-faint">
               <Pill tone={status.tone} dot>{status.label}</Pill>

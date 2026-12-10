@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CircleAlert, Newspaper, Plus, Send } from "lucide-react";
+import { CircleAlert, Newspaper, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { RecordsSection } from "@/components/records/RecordsSection";
 import { Button } from "@/components/ui/Button";
@@ -22,7 +22,11 @@ import { SignupModal } from "./SignupModal";
 type Editing = { mailingId?: string; newsletter: Newsletter | null };
 const WORDS = { on: "Taking signups again.", off: "Signups paused.", failed: "Could not change the newsletter" };
 
-/** Customers & campaigns → Newsletters & one-sends (handoff 2026-12-07). */
+/**
+ * Records › Campaigns › Newsletters (handoff v2): the newsletters (subscribers,
+ * issues, signup link and embed), then their issues, sent and scheduled.
+ * One-sends have a sub-tab of their own (`OneSendsView`).
+ */
 export function NewslettersView() {
   const newsletters = useAsync(fetchNewsletters, [], "Could not load your newsletters");
   const [editing, setEditing] = useState<Editing | null>(null);
@@ -38,19 +42,12 @@ export function NewslettersView() {
   };
 
   return (
-    <div className="mx-auto grid w-full max-w-400 content-start gap-10 px-4 pb-16 pt-8 sm:px-6 xl:px-10">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="grid gap-1">
-          <h1 className="font-sans text-2xl font-normal tracking-normal text-ink">Newsletters &amp; one-sends</h1>
-          <p className="text-sm text-muted">Every email carries an unsubscribe link.</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="secondary" icon={<Send className="size-4" />} onClick={() => setEditing({ newsletter: null })}>New one-send</Button>
-          <Button icon={<Plus className="size-4" />} onClick={() => setForm("new")}>New newsletter</Button>
-        </div>
-      </header>
-
-      <RecordsSection title="Newsletters">
+    <div className="grid content-start gap-10">
+      <RecordsSection
+        title="Newsletters"
+        description="People sign up through a link or a form on your site. Every email carries an unsubscribe link."
+        action={<Button icon={<Plus className="size-4" />} onClick={() => setForm("new")}>New newsletter</Button>}
+      >
         {newsletters.status === "error" ? (
           <EmptyState tone="bad" icon={<CircleAlert />} title="Couldn't load your newsletters" description={newsletters.error}
             action={<Button variant="secondary" size="sm" onClick={newsletters.reload}>Try again</Button>} />
@@ -71,8 +68,8 @@ export function NewslettersView() {
         )}
       </RecordsSection>
 
-      <RecordsSection title="Sent and scheduled">
-        <MailingHistory newsletters={rows} refreshKey={refreshKey}
+      <RecordsSection title="Issues">
+        <MailingHistory kind="newsletter" newsletters={rows} refreshKey={refreshKey}
           onEdit={(mailing) => setEditing({ mailingId: mailing.id, newsletter: rows.find((n) => n.id === mailing.newsletterId) ?? null })} />
       </RecordsSection>
 

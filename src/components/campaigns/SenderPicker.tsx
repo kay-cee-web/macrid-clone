@@ -17,7 +17,7 @@ type SenderPickerProps = {
 };
 
 /** The handoff's sending pace, shown where a sender is chosen. */
-export const PACE_NOTE = "About 20 emails a minute and 400 a day per sender. Unsubscribed people are always left out.";
+export const PACE_NOTE = "About 20 emails a minute and 400 a day per sender, within your plan's allowance. Unsubscribed people are always left out.";
 
 /**
  * Which address a campaign sends from: mailboxes first (they also notice

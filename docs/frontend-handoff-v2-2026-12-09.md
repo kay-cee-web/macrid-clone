@@ -460,8 +460,8 @@ In this order: removals first, then the screens users touch most.
 - [x] Agent › Workflows: list with when, status, Run now, on/off, delete, and the steps and history fold
 - [x] Connectors: the "Netsprin apps & APIs" group, popup connect, usage line, Disconnect, Any API manager; Netsprin apps in "Connectors that could help"
 - [x] Records › Schedules
-- [ ] Records › Campaigns: Sequences, Newsletters, One-sends sub-tabs
-- [ ] Records › Customers: Forms manager and From forms view
+- [x] Records › Campaigns: Sequences, Newsletters, One-sends sub-tabs
+- [x] Records › Customers: Forms manager and From forms view
 - [ ] Settings: Inbox assistant, Notifications; Mailboxes SMTP fields and "Assistant on" tag
 - [ ] Wording pass: "customer" everywhere, never "lead"; US$ with two decimals
 

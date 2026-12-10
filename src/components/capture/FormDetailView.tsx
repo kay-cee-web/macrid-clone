@@ -32,7 +32,8 @@ export function FormDetailView({ id }: { id: string }) {
   const [refreshKey, setRefreshKey] = useState(0);
   const active = useActiveToggle((sourceId, on) => saveCaptureSource(sourceId, { is_active: on }), WORDS);
   const source = sources.data?.sources.find((row) => row.id === id);
-  const container = "mx-auto grid w-full max-w-5xl content-start gap-8 px-4 pb-16 pt-6 sm:px-6";
+  // Inside the Records page, which already pads and centres.
+  const container = "grid w-full max-w-5xl content-start gap-8";
   const back = (
     <Link href={FORMS_HREF} className={buttonStyles({ variant: "ghost", size: "sm", className: "-ml-2 w-fit gap-1.5" })}>
       <ArrowLeft className="size-4" aria-hidden />
@@ -64,7 +65,7 @@ export function FormDetailView({ id }: { id: string }) {
           <Icon aria-hidden />
         </span>
         <div className="grid min-w-0 flex-1 gap-0.5">
-          <h1 className="truncate font-sans text-2xl font-normal tracking-normal text-ink">{source.name}</h1>
+          <h2 className="truncate font-sans text-2xl font-normal tracking-normal text-ink">{source.name}</h2>
           <span className="text-sm text-muted">{label}</span>
         </div>
         <Switch id="form-active" label="Taking submissions" checked={active.isOn(source.id, source.isActive)}

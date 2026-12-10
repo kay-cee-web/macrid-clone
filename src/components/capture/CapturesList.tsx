@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/Input";
 import { Pagination } from "@/components/ui/Pagination";
 import { Select } from "@/components/ui/Select";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { SCORES, scoreLabel } from "@/data/campaigns";
+import { CAPTURE_STATUSES, SCORES, captureStatus, scoreLabel } from "@/data/campaigns";
 import { useAsync } from "@/hooks/useAsync";
 import { fetchCaptures } from "@/services/captureSources";
 import type { CaptureSource } from "@/types/capture";
@@ -24,10 +24,10 @@ type CapturesListProps = {
 
 /** What the forms brought in, filtered and paged on the server. */
 export function CapturesList({ sourceId, sources = [], refreshKey = 0 }: CapturesListProps) {
-  const [filters, setFilters] = useState({ source: sourceId ?? "", score: "", search: "" });
+  const [filters, setFilters] = useState({ source: sourceId ?? "", score: "", status: "", search: "" });
   const [page, setPage] = useState(1);
   const list = useAsync(
-    () => fetchCaptures({ sourceId: filters.source, score: filters.score, search: filters.search, page }),
+    () => fetchCaptures({ sourceId: filters.source, score: filters.score, status: filters.status, search: filters.search, page }),
     [filters, page, refreshKey],
     "Could not load what your forms captured",
   );
@@ -59,6 +59,10 @@ export function CapturesList({ sourceId, sources = [], refreshKey = 0 }: Capture
           <option value="">Any score</option>
           {SCORES.map((score) => <option key={score} value={score}>{scoreLabel(score).label}</option>)}
         </Select>
+        <Select aria-label="Status" className="w-44" value={filters.status} onChange={(e) => change({ status: e.target.value })}>
+          <option value="">Any status</option>
+          {CAPTURE_STATUSES.map((status) => <option key={status} value={status}>{captureStatus(status).label}</option>)}
+        </Select>
       </form>
 
       {list.status === "loading" ? (
@@ -73,7 +77,7 @@ export function CapturesList({ sourceId, sources = [], refreshKey = 0 }: Capture
           ))}
         </ul>
       ) : (
-        <EmptyState icon={<Inbox />} title={filters.score || filters.search ? "No customers match" : "No customers captured yet"} />
+        <EmptyState icon={<Inbox />} title={filters.score || filters.status || filters.search ? "No customers match" : "No customers captured yet"} />
       )}
 
       <Pagination page={page} pageCount={list.data?.lastPage ?? 1} onPage={setPage} label="Captured pages" className="justify-self-center" />
