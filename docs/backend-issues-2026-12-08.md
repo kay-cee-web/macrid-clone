@@ -162,6 +162,8 @@ Two faults at once:
 
 Nothing that needs the AI works until one of them is fixed: chat, building automations in chat, role routines, inbox sorting and drafts, capture scoring and AI drafts.
 
+Seen on a form too: a submission to form 3 (`POST /capture/{token}`, Dec 10) saved the customer (customer 18345) but came back from `GET /captures?source_id=3` as `"status": "failed"`, `"score": null`, `"reply_id": null`, with the same `"error": "AI chat failed — Openai: OpenAI 429 … | Ariziy: cURL error 60 …"`. No reply was drafted, so nothing reached Briefing.
+
 ## 13. The inbox assistant hasn't run since Dec 8
 
 **Request:** `POST /inbox-assistant/1/run`
