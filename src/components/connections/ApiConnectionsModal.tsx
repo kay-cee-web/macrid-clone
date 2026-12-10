@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Plug, Plus } from "lucide-react";
 import { toast } from "sonner";
-import { RecordsSection } from "@/components/records/RecordsSection";
 import { Button } from "@/components/ui/Button";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Modal } from "@/components/ui/Modal";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
 import { extractApiError } from "@/lib/api/errors";
@@ -16,19 +16,31 @@ import { ApiConnectionModal } from "./ApiConnectionModal";
 import { ApiConnectionRow } from "./ApiConnectionRow";
 import { ApiConnectionTestModal } from "./ApiConnectionTestModal";
 
+type ApiConnectionsModalProps = {
+  onClose: () => void;
+  /** After an add, edit or remove: the Any API card's count is read again. */
+  onChanged: () => void;
+};
+
 /**
- * "Connect any API": every HTTPS API the user added. The Netsprin apps are
- * rows here too (with a `preset`), but they have their own cards above.
+ * Connectors › Any API (handoff v2): every HTTPS API the user added, from
+ * `/connectors/apis`, with add, edit, test, on/off and remove. The Netsprin
+ * apps are rows there too (with a `preset`); the service leaves them out,
+ * since their cards are connectors of their own.
  */
-export function ApiConnectionsSection() {
+export function ApiConnectionsModal({ onClose, onChanged }: ApiConnectionsModalProps) {
   const list = useAsync(fetchApiConnections, [], "Could not load your APIs");
+  const reload = () => {
+    list.reload();
+    onChanged();
+  };
   const [editing, setEditing] = useState<ApiConnection | "new" | null>(null);
   const [testing, setTesting] = useState<ApiConnection | null>(null);
   const [removing, setRemoving] = useState<ApiConnection | null>(null);
   // A switch shows its new state at once and keeps it; a failed save takes it back.
   const [overrides, setOverrides] = useState<Record<string, boolean>>({});
   const [switching, setSwitching] = useState("");
-  const rows = (list.data ?? []).filter((connection) => !connection.preset);
+  const rows = list.data ?? [];
 
   async function toggle(connection: ApiConnection, on: boolean) {
     setOverrides((current) => ({ ...current, [connection.id]: on }));
@@ -50,10 +62,13 @@ export function ApiConnectionsSection() {
   );
 
   return (
-    <RecordsSection
-      title="Connect any API"
-      description="Add an HTTPS API once. Then ask for things like “create the order in my shop API”."
-      action={rows.length ? add : undefined}
+    <Modal
+      open
+      onClose={onClose}
+      size="lg"
+      title="Any API"
+      description="Add an HTTPS API once. Then ask your agent for things like “create the order in my shop API”."
+      footer={rows.length ? add : undefined}
     >
       {list.status === "loading" ? (
         <Skeleton className="h-32 rounded-[14px]" />
@@ -90,7 +105,7 @@ export function ApiConnectionsSection() {
           onClose={() => setEditing(null)}
           onSaved={() => {
             setEditing(null);
-            list.reload();
+            reload();
           }}
         />
       )}
@@ -104,7 +119,7 @@ export function ApiConnectionsSection() {
           onConfirm={async () => {
             try {
               toast.success(await deleteApiConnection(removing.id));
-              list.reload();
+              reload();
               return true;
             } catch (err) {
               toast.error(extractApiError(err, `Could not remove ${removing.name}`));
@@ -113,6 +128,6 @@ export function ApiConnectionsSection() {
           }}
         />
       )}
-    </RecordsSection>
+    </Modal>
   );
 }

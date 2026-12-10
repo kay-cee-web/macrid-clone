@@ -1,6 +1,7 @@
 "use client";
 
 import { toast } from "sonner";
+import { ApiConnectionsModal } from "@/components/connections/ApiConnectionsModal";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { LISTLESS } from "@/data/connectors/emailPlatforms";
 import { extractApiError } from "@/lib/api/errors";
@@ -19,7 +20,7 @@ import { WorkToolConnectModal } from "./WorkToolConnectModal";
 /** Every dialog `ConnectorFlowsProvider` can have open. One at a time. */
 export type Dialog =
   | { kind: "key" | "payment" | "work" | "alerts" | "list" | "senders" | "disconnect"; connector: Connector }
-  | { kind: "mailbox" | "mailboxes" };
+  | { kind: "mailbox" | "mailboxes" | "apis" };
 
 type Props = {
   dialog: Dialog;
@@ -74,6 +75,8 @@ export function ConnectorDialogs({ dialog, connections, source, setDialog, onCha
   }
 
   if (dialog.kind === "mailbox") return <MailboxModal onClose={close} onConnected={onChanged} />;
+
+  if (dialog.kind === "apis") return <ApiConnectionsModal onClose={close} onChanged={onChanged} />;
 
   if (dialog.kind === "mailboxes") {
     return <MailboxesModal onClose={close} onAdd={() => setDialog({ kind: "mailbox" })} onChanged={onChanged} />;

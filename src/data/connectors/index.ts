@@ -16,6 +16,8 @@ import { WORK_TOOL_CONNECTORS } from "./workTools";
  * 60 characters, so a card stays one or two lines at any width.
  */
 export const CONNECTOR_CATEGORIES: { key: ConnectorCategory; label: string; blurb: string }[] = [
+  // First, as handoff v2 asks: the apps that do the work this one can't.
+  { key: "apps", label: "Netsprin apps & APIs", blurb: "Paid with your Dexisphere tokens (4,000 = US$1). Each app's own plan limits still apply." },
   { key: "google", label: "Google", blurb: "One sign-in per service, so you share only what you need." },
   { key: "microsoft", label: "Microsoft", blurb: "Mail and calendar for Microsoft accounts." },
   { key: "mailbox", label: "Mailbox", blurb: "The read half: replies and anything else in your inbox." },
@@ -25,7 +27,6 @@ export const CONNECTOR_CATEGORIES: { key: ConnectorCategory; label: string; blur
   { key: "prospect", label: "Prospect sources", blurb: "Where Dexisphere looks for businesses worth contacting." },
   { key: "email_platform", label: "Email platforms", blurb: "Keep a list you already own in step with your pipeline." },
   { key: "work", label: "Work tools", blurb: "Post where your team reads, and hear what changed without opening anything." },
-  { key: "apps", label: "Apps", blurb: "Paid with your Dexisphere tokens. Each app's own plan limits still apply." },
   { key: "planned", label: "Others", blurb: "Workflows ask for these. The routes are still being built." },
 ];
 

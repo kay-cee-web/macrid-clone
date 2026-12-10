@@ -1,4 +1,4 @@
-import { AppWindow, Globe, Palette } from "lucide-react";
+import { AppWindow, Globe, Palette, Plug } from "lucide-react";
 import type { Connector } from "@/types/connector";
 
 /**
@@ -8,6 +8,10 @@ import type { Connector } from "@/types/connector";
  * `dexisphere-connector` message as Google's. Work done there is paid with
  * Dexisphere tokens, and the app's own plan limits still apply. Disconnect is
  * `DELETE /connectors/{key}`, which switches the key off in the app too.
+ *
+ * "Any API" (`custom_api`) sits with them: not a connection of its own but
+ * the list of HTTPS APIs the user added, managed in a dialog on
+ * `/connectors/apis`; `/connectors` reports how many there are.
  *
  * The descriptions are the handoff's card text.
  */
@@ -30,5 +34,9 @@ export const APP_CONNECTORS: Connector[] = [
   {
     ...app("ebunode"), name: "Ebunode", Icon: AppWindow,
     description: "Build, change and publish apps, software and games.",
+  },
+  {
+    key: "custom_api", name: "Any API", category: "apps", auth: "custom_api", Icon: Plug,
+    description: "Add any HTTPS API once, then ask your agent to use it.",
   },
 ];

@@ -61,6 +61,15 @@ export function ConnectorActions({ connector, compact = false }: { connector: Co
     );
   }
 
+  // Any API isn't one connection: its button opens the list, whatever the count.
+  if (connector.auth === "custom_api") {
+    return (
+      <Button size="sm" variant={connected ? "secondary" : "primary"} onClick={flows.manageApis}>
+        {connected ? "Manage APIs" : "Add an API"}
+      </Button>
+    );
+  }
+
   if (connector.auth === "external") {
     return connected ? (
       <ManageLink connector={connector} variant="secondary">Manage in Dexisphere</ManageLink>

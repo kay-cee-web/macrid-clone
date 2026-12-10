@@ -16,8 +16,9 @@ export type ConnectorCategory =
  * external  set up inside the main Macrid app (e.g. WhatsApp Business, Facebook)
  * channel   one agent's chat link (WhatsApp, Telegram), paired in its settings
  * planned   no route yet; listed so the gap is visible until the backend builds it
+ * custom_api "Any API": a list of the user's own HTTPS APIs, managed in a dialog
  */
-export type ConnectorAuth = "oauth" | "api_key" | "external" | "channel" | "planned";
+export type ConnectorAuth = "oauth" | "api_key" | "external" | "channel" | "planned" | "custom_api";
 
 export type ConnectorField = {
   name: string;

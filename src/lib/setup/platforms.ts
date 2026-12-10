@@ -42,6 +42,9 @@ const NOTES: Partial<Record<PlatformId, Partial<Record<SetupState, string>>>> = 
   },
   google_business: { missing: "Connect Google Business Profile so the agent can read your listings." },
   calendar: { missing: "Connect Google Calendar or Outlook so the agent can book and check your schedule." },
+  creativeklux: { missing: "Connect Creativeklux so the agent can design creatives, publish posts and run ads." },
+  woxelo: { missing: "Connect Woxelo so the agent can build and change websites, apps and funnels." },
+  ebunode: { missing: "Connect Ebunode so the agent can build and publish apps, software and games." },
   payments: {
     ready: "The agent can read your payment accounts.",
     missing: "Connect Stripe, PayPal or another payment account so the agent can read your sales.",
@@ -91,7 +94,21 @@ const MENTIONS: [PlatformId, RegExp][] = [
   ["jira", /\bjira\b/i],
   ["github", /\bgithub\b/i],
   ["shopify", /\bshopify\b/i],
-  ["creativeklux", /\bcreative\s?klux\b/i],
+  // Handoff v2: offer the Netsprin app that does the work when the talk is about posts or ads,
+  // websites or funnels, or building apps.
+  // Making or posting, not a passing mention: "their website" or "their Instagram" in a list of customers stays quiet.
+  [
+    "creativeklux",
+    /\bcreative\s?klux\b|\b(?:social(?: media)? posts?|(?:instagram|tiktok|linkedin|facebook) posts?|ads|adverts?|advertising|ad (?:creatives?|campaigns?|copy|sets?))\b|\b(?:post|publish|schedule)(?:s|ing|ed)?\b[^.!?\n]{0,30}\b(?:instagram|tiktok|facebook|linkedin|social media)\b/i,
+  ],
+  [
+    "woxelo",
+    /\bwoxelo\b|\b(?:landing pages?|sales funnels?)\b|\b(?:build|make|create|design|launch|change|update|redesign)(?:s|ing|ed)?\b[^.!?\n]{0,30}\b(?:websites?|funnels?|web ?apps?)\b/i,
+  ],
+  [
+    "ebunode",
+    /\bebunode\b|\b(?:mobile|ios|android) apps?\b|\b(?:build|make|create|code|develop|publish|launch)(?:s|ing|ed)?\b[^.!?\n]{0,30}\b(?:apps?|software|games?)\b/i,
+  ],
 ];
 
 export const platformsMentioned = (text: string): PlatformId[] =>

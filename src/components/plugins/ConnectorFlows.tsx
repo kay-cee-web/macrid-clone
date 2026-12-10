@@ -32,6 +32,8 @@ type ConnectorFlows = {
   chooseList: (connector: Connector) => void;
   /** Look at a watched work tool now, without waiting for the next poll. */
   check: (connector: Connector) => void;
+  /** Any API: the user's own HTTPS APIs, listed, added and tested in a dialog. */
+  manageApis: () => void;
 };
 
 const ConnectorFlowsContext = createContext<ConnectorFlows | null>(null);
@@ -81,6 +83,7 @@ export function ConnectorFlowsProvider({ connections, onChanged, agentId, childr
     chooseList: (connector) => setDialog({ kind: "list", connector }),
     test: (connector) => run(connector, testPaymentConnection, `${connector.name} didn't answer`),
     check: (connector) => run(connector, checkWorkToolNow, `Could not check ${connector.name}`),
+    manageApis: () => setDialog({ kind: "apis" }),
   };
 
   /** One row's own route, by record id, with the card spinning while it runs. */

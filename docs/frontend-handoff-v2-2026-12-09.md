@@ -458,7 +458,7 @@ In this order: removals first, then the screens users touch most.
 - [x] Workbench › Workflows: role cards with Ready / Partly and the fix button; the set-up dialog
 - [x] Agent hub: role tag and "Runs …" line
 - [x] Agent › Workflows: list with when, status, Run now, on/off, delete, and the steps and history fold
-- [ ] Connectors: the "Netsprin apps & APIs" group, popup connect, usage line, Disconnect, Any API manager; Netsprin apps in "Connectors that could help"
+- [x] Connectors: the "Netsprin apps & APIs" group, popup connect, usage line, Disconnect, Any API manager; Netsprin apps in "Connectors that could help"
 - [x] Records › Schedules
 - [ ] Records › Campaigns: Sequences, Newsletters, One-sends sub-tabs
 - [ ] Records › Customers: Forms manager and From forms view
