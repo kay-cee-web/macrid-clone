@@ -74,7 +74,11 @@ export function toDraft(value: unknown): BriefingDraft | null {
 }
 
 /** What the call sends: the instruction, the edited email, or nothing. */
-export function bodyFor(action: BriefingAction, text: { subject: string; body: string }, instruction: string) {
+export function bodyFor(
+  action: BriefingAction,
+  text: { subject: string; body: string },
+  instruction: string,
+): Record<string, string> | undefined {
   if (action.asks === "instruction") return { instruction };
   if (action.sendsDraft) return { subject: text.subject, body: text.body };
   return undefined;
