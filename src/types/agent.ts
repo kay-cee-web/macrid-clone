@@ -15,6 +15,11 @@ export type AgentRow = {
   /** Written by `POST /agents/{id}/favorite`; both spellings are read. */
   favorite?: boolean | number | null;
   is_favorite?: boolean | number | null;
+  /** Handoff v2: a role agent's key and label ("data_analyst", "Data Analyst"), else null. */
+  role?: string | null;
+  role_label?: string | null;
+  /** Handoff v2: what it runs on its own — `{count: 2, summary: "Weekdays 8:00"}`. */
+  ongoing?: { count?: number | string | null; summary?: string | null } | null;
 };
 
 /** The agent shape every screen uses. */
@@ -30,6 +35,11 @@ export type Agent = {
   /** Starred by the user. Toggled through `POST /agents/{id}/favorite`. */
   favorite: boolean;
   category: string;
+  /** Set when a Workbench role card started it; "" otherwise. */
+  role: string;
+  roleLabel: string;
+  /** How many things it runs on its own, and the first one's schedule ("Weekdays 8:00"). */
+  ongoing: { count: number; summary: string };
   createdAt: string | null;
   updatedAt: string | null;
 };

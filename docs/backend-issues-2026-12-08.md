@@ -12,6 +12,11 @@ Dec 8, 2026 · Found during a full end-to-end run of the Dec 6–7 routes on `ap
 | 6 | `notes` is ignored on create | `POST /automation-connections` | Low |
 | 7 | Employee report counts miss unscored captures | `POST /employees/{id}/shift` | Low |
 | 8 | Pausing an automation is slow | `POST /automations/{id}/pause` | Low |
+| 9 | Weekly schedules read "Mons 9:00" | `GET /schedules`, `GET /agents` | Low |
+| 10 | Role start message lower-cases the first day | `POST /workbench/roles/{role}/start` | Low |
+| 11 | Resume message shows a raw UTC time | `POST /schedules/{kind}/{id}/resume` | Low |
+
+Issues 9–11 were found on Dec 10, while building handoff v2.
 
 ## 1. Debug mode is on in production
 
@@ -98,6 +103,42 @@ Two more things on this route:
 ## 8. Pausing an automation is slow
 
 `POST /automations/29/pause` took **15 seconds**; `activate` took about 3 seconds.
+
+## 9. Weekly schedules read "Mons 9:00"
+
+A schedule that runs on Mondays only is worded with an extra "s".
+
+**Request:** `GET /schedules`
+
+**Response (excerpt):**
+
+```json
+{ "kind": "automation", "id": 30, "agent_name": "Reese", "when": "Mons 9:00" }
+```
+
+The same text appears as `ongoing.summary` on `GET /agents` (`{"count": 1, "summary": "Mons 9:00"}`) and in `when` on `GET /agents/{id}/automations`. Rows for several days are fine ("Mon, Wed, Fri 9:00").
+
+**Expected:** "Mon 9:00" (or "Mondays 9:00").
+
+## 10. The role start message lower-cases the first day
+
+**Request:** `POST /workbench/roles/data_analyst/start {"name": "Michael", "schedule": {"days": [1, 3, 5], "hour": 9, "minute": 0}}`
+
+**Response:** `201`, with `"message": "Michael is set up and starts mon, Wed, Fri 9:00."`
+
+The `summary` in the same response is right: "Mon, Wed, Fri 9:00".
+
+**Expected:** "starts Mon, Wed, Fri 9:00". The frontend shows this message as written.
+
+## 11. The resume message shows a raw UTC time
+
+**Request:** `POST /schedules/automation/31/resume`
+
+**Response:** `{"status": true, "message": "Running again. Next: 2026-12-11 09:00:00."}`
+
+The time is UTC with no zone, so a user in Lagos reads 09:00 when the run is at 10:00 their time.
+
+**Expected:** a short message without the time, such as "Running again.", or the time in the user's own zone, written like `when`.
 
 ## Working as expected (no action needed)
 

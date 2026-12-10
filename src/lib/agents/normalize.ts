@@ -1,4 +1,4 @@
-import { toBool, toNumber } from "@/lib/api/pick";
+import { toBool, toNumber, toText } from "@/lib/api/pick";
 import type { Agent, AgentInput, AgentRow, AgentStats } from "@/types/agent";
 
 export function normalizeAgent(row: AgentRow): Agent {
@@ -13,6 +13,9 @@ export function normalizeAgent(row: AgentRow): Agent {
     sendingEnabled: toBool(row.sending_enabled, true),
     favorite: toBool(row.favorite ?? row.is_favorite, false),
     category: row.category ?? "",
+    role: toText(row.role),
+    roleLabel: toText(row.role_label),
+    ongoing: { count: toNumber(row.ongoing?.count), summary: toText(row.ongoing?.summary) },
     createdAt: row.created_at ?? null,
     updatedAt: row.updated_at ?? row.created_at ?? null,
   };

@@ -456,10 +456,10 @@ In this order: removals first, then the screens users touch most.
 - [x] Records: remove the Social media and Ads tabs and their calls
 - [x] Briefing: render `draft` and `actions` on Needs you items; suggestions in Worth knowing; reload with `?refresh=1` after each action
 - [x] Workbench › Workflows: role cards with Ready / Partly and the fix button; the set-up dialog
-- [ ] Agent hub: role tag and "Runs …" line
-- [ ] Agent › Workflows: list with when, status, Run now, on/off, delete, and the steps and history fold
+- [x] Agent hub: role tag and "Runs …" line
+- [x] Agent › Workflows: list with when, status, Run now, on/off, delete, and the steps and history fold
 - [ ] Connectors: the "Netsprin apps & APIs" group, popup connect, usage line, Disconnect, Any API manager; Netsprin apps in "Connectors that could help"
-- [ ] Records › Schedules
+- [x] Records › Schedules
 - [ ] Records › Campaigns: Sequences, Newsletters, One-sends sub-tabs
 - [ ] Records › Customers: Forms manager and From forms view
 - [ ] Settings: Inbox assistant, Notifications; Mailboxes SMTP fields and "Assistant on" tag

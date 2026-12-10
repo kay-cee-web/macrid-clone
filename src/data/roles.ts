@@ -1,7 +1,6 @@
 import { AppWindow, CreditCard, Globe, Mail, Palette, Sparkles, type LucideIcon } from "lucide-react";
-import { CATEGORIES } from "@/data/ideas";
+import { isCategory } from "@/data/ideas";
 import { coverOf } from "@/data/ideas/covers";
-import type { IdeaCategory } from "@/types/idea";
 import type { RoleSchedule } from "@/types/workbenchRole";
 
 /** 1 = Monday … 7 = Sunday, as the schedule stores them. */
@@ -57,8 +56,6 @@ export function missingNeeds(needs: string[], missing: string[]): string[] {
   const words: Record<string, string> = { mailbox: "mailbox", payments: "payment" };
   return needs.filter((need) => text.includes(words[need] ?? need));
 }
-
-const isCategory = (value: string): value is IdeaCategory => (CATEGORIES as string[]).includes(value);
 
 /** A role's cover look: its category's, or a neutral one for Custom. */
 export const roleLook = (category: string) =>

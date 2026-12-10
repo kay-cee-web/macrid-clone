@@ -7,11 +7,14 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { HairlineGrid } from "@/components/ui/HairlineGrid";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { TileGrid } from "@/components/ui/TileGrid";
-import { CATEGORIES } from "@/data/ideas";
+import { CATEGORIES, isCategory } from "@/data/ideas";
 import { useAgents } from "@/hooks/useAgents";
+import { useAsync } from "@/hooks/useAsync";
 import { useCreateAgent } from "@/hooks/useCreateAgent";
 import { categoryOf } from "@/lib/agents/category";
 import { DEFAULT_SORT, filterAgents, sortAgents, type AgentSort } from "@/lib/agents/sort";
+import { fetchRoles } from "@/services/workbenchRoles";
+import type { Agent } from "@/types/agent";
 import type { AgentDialog } from "./AgentActionsMenu";
 import { AgentCard } from "./AgentCard";
 import { AgentDialogs } from "./AgentDialogs";
@@ -36,7 +39,15 @@ export function AgentsCatalog() {
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [dialog, setDialog] = useState<AgentDialog>(null);
 
-  const categorized = agents.map((agent) => ({ agent, category: categoryOf(agent) }));
+  // A role agent sits in its role's category (handoff v2); the rest are inferred from their brief.
+  const roles = useAsync(fetchRoles, [], "Could not load the roles");
+  const roleCategory = new Map((roles.data ?? []).map((role) => [role.role, role.category]));
+  const placeOf = (agent: Agent) => {
+    const fromRole = roleCategory.get(agent.role) ?? "";
+    return isCategory(fromRole) ? fromRole : categoryOf(agent);
+  };
+  const categorized = agents.map((agent) => ({ agent, category: placeOf(agent) }));
+  const placed = new Map(categorized.map((item) => [item.agent.id, item.category]));
   const present = CATEGORIES.filter((c) => categorized.some((item) => item.category === c));
   // A category can empty out (e.g. after a delete); fall back to All rather than an empty page.
   const active: CategoryFilter = category !== "all" && present.includes(category) ? category : "all";
@@ -119,7 +130,7 @@ export function AgentsCatalog() {
       ) : (
         <Layout view={view} count={visible.length}>
           {visible.map((agent) => (
-            <AgentCard key={agent.id} agent={agent} layout={view} onDialog={setDialog} />
+            <AgentCard key={agent.id} agent={agent} layout={view} onDialog={setDialog} category={placed.get(agent.id)} />
           ))}
         </Layout>
       )}

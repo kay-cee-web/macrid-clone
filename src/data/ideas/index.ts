@@ -67,7 +67,7 @@ const MIXED: CategorizedIdea[] = (() => {
   return out;
 })();
 
-const isCategory = (value: string): value is IdeaCategory => (CATEGORIES as string[]).includes(value);
+export const isCategory = (value: string): value is IdeaCategory => (CATEGORIES as string[]).includes(value);
 
 /** Agents have no category column yet, so an unknown category gets the mixed set. */
 export function ideasFor(category?: string | null): CategorizedIdea[] {

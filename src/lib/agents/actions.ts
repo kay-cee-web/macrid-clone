@@ -13,8 +13,26 @@ import { getAgentsState, setAgents } from "./store";
 const findAgent = (id: string) => getAgentsState().agents.find((agent) => agent.id === id);
 const now = () => new Date().toISOString();
 
+/**
+ * `role` and `ongoing` come with `GET /agents` (handoff v2); a single row from
+ * a write may leave them out, and no write here changes them, so a missing
+ * value keeps the listed one rather than blanking the "Runs …" line.
+ */
+function withListFields(agent: Agent): Agent {
+  const listed = findAgent(agent.id);
+  if (!listed) return agent;
+  const hasOngoing = agent.ongoing.count > 0 || Boolean(agent.ongoing.summary);
+  return {
+    ...agent,
+    role: agent.role || listed.role,
+    roleLabel: agent.roleLabel || listed.roleLabel,
+    ongoing: hasOngoing ? agent.ongoing : listed.ongoing,
+  };
+}
+
 function upsert(agent: Agent) {
-  setAgents((agents) => [agent, ...agents.filter((a) => a.id !== agent.id)]);
+  const next = withListFields(agent);
+  setAgents((agents) => [next, ...agents.filter((a) => a.id !== next.id)]);
 }
 
 export async function createAgent(input: AgentInput = {}) {

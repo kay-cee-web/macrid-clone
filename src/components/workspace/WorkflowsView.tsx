@@ -8,12 +8,15 @@ import { TileGrid } from "@/components/ui/TileGrid";
 import { FilterChips } from "@/components/ui/FilterChips";
 import { CATEGORIES, ideasFor } from "@/data/ideas";
 import type { IdeaCategory } from "@/types/idea";
-import { ScheduledWork } from "./ScheduledWork";
+import { AgentSchedules } from "./AgentSchedules";
 import { useWorkspace } from "./WorkspaceContext";
 
 type Filter = "suggested" | IdeaCategory;
 
-/** Standing tasks for this agent. Picking one sends it straight to the chat. */
+/**
+ * What this agent runs on its own (handoff v2), then standing tasks it could
+ * take on. Picking a task sends it straight to the chat.
+ */
 export function WorkflowsView() {
   const { agent } = useWorkspace();
   const router = useRouter();
@@ -22,7 +25,6 @@ export function WorkflowsView() {
 
   const sendToChat = (text: string) =>
     router.push(`/agents/${agent.id}?task=${encodeURIComponent(text)}&send=1`);
-  const draftInChat = (text: string) => router.push(`/agents/${agent.id}?task=${encodeURIComponent(text)}`);
 
   return (
     <div className="h-full overflow-y-auto">
@@ -30,12 +32,13 @@ export function WorkflowsView() {
         <div className="grid gap-1.5">
           <h2 className="text-2xl font-semibold">Workflows</h2>
           <p className="max-w-[62ch] text-sm text-muted">
-            Standing tasks {agent.name} can take on. Pick one and it goes to the chat as a message, where the agent
-            starts on it.
+            What {agent.name} runs on its own, and more it can take on. Pick one and it goes to the chat.
           </p>
         </div>
 
-        <ScheduledWork agentId={agent.id} agentName={agent.name} onDraft={draftInChat} />
+        <AgentSchedules agentId={agent.id} agentName={agent.name} />
+
+        <h3 className="pt-4 font-sans text-base font-semibold tracking-normal">More it can take on</h3>
 
         <FilterChips
           label="Workflow categories"

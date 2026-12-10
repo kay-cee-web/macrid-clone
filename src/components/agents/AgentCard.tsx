@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { Pill } from "@/components/ui/Pill";
+import { runsWords } from "@/data/schedules";
 import { categoryOf } from "@/lib/agents/category";
 import { cn } from "@/lib/cn";
 import { timeAgo } from "@/lib/format";
 import type { Agent } from "@/types/agent";
+import type { IdeaCategory } from "@/types/idea";
 import { AgentActionsMenu, type AgentDialog } from "./AgentActionsMenu";
 import { AgentIcon } from "./AgentIcon";
 import { FavoriteButton } from "./FavoriteButton";
@@ -19,7 +21,15 @@ type AgentCardProps = {
   agent: Agent;
   layout: "grid" | "list";
   onDialog: (dialog: AgentDialog) => void;
+  /** The hub's own placement (a role agent's role decides it); inferred from the brief otherwise. */
+  category?: IdeaCategory;
 };
+
+/** A role agent's label, small, beside its name (handoff v2). */
+function RoleTag({ agent }: { agent: Agent }) {
+  if (!agent.roleLabel) return null;
+  return <Pill className="shrink-0 text-xs">{agent.roleLabel}</Pill>;
+}
 
 function StatusPills({ agent }: { agent: Agent }) {
   return (
@@ -50,10 +60,11 @@ function NameLink({ agent, rounded }: { agent: Agent; rounded: string }) {
 }
 
 /** The whole card opens the agent. */
-export function AgentCard({ agent, layout, onDialog }: AgentCardProps) {
+export function AgentCard({ agent, layout, onDialog, category: placed }: AgentCardProps) {
   const edited = timeAgo(agent.updatedAt);
   const brief = agent.instructions.trim();
-  const category = categoryOf(agent);
+  const category = placed ?? categoryOf(agent);
+  const runs = runsWords(agent.ongoing);
   const briefText = brief || "No instructions yet. Open the agent and tell it what to do.";
 
   if (layout === "list") {
@@ -65,8 +76,12 @@ export function AgentCard({ agent, layout, onDialog }: AgentCardProps) {
             <span className="truncate">
               <NameLink agent={agent} rounded="focus-visible:after:ring-inset" />
             </span>
+            <RoleTag agent={agent} />
           </h3>
-          <span className="truncate text-xs text-faint">{edited ? `Edited ${edited}` : "Never edited"}</span>
+          <span className="truncate text-xs text-faint">
+            {runs && <span className="text-good">{runs} · </span>}
+            {edited ? `Edited ${edited}` : "Never edited"}
+          </span>
         </div>
         <p className="hidden min-w-0 flex-2 truncate text-sm text-muted md:block">{brief}</p>
         <div className="hidden shrink-0 gap-1.5 sm:flex">
@@ -106,10 +121,12 @@ export function AgentCard({ agent, layout, onDialog }: AgentCardProps) {
               <span className="sr-only">{flag}</span>
             </span>
           )}
+          <RoleTag agent={agent} />
         </h3>
         <p className={cn("line-clamp-2 min-h-13 text-base leading-relaxed", brief ? "text-muted" : "text-faint")}>
           {briefText}
         </p>
+        {runs && <p className="truncate text-sm text-good">{runs}</p>}
       </div>
     </article>
   );
