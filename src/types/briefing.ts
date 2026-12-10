@@ -11,6 +11,31 @@
  * the numbers are the account's own.
  */
 
+/**
+ * An email waiting for a yes (handoff v2): an inbox reply saved in Gmail
+ * Drafts, or a first reply / sequence email. Edited in the card before it goes.
+ */
+export type BriefingDraft = { to: string; subject: string; body: string; hasPlaceholder: boolean };
+
+/**
+ * One button on a card (handoff v2). Exactly one of these drives it: `link`
+ * navigates; otherwise `method` + `path` is called under the Dexisphere base
+ * URL — with `{instruction}` when `asks` is "instruction", with the edited
+ * `{subject, body}` when `sendsDraft`, with no body otherwise.
+ */
+export type BriefingAction = {
+  label: string;
+  method: string;
+  path: string;
+  /** The filled button. */
+  primary: boolean;
+  sendsDraft: boolean;
+  /** "instruction": ask for a short instruction first ("make it shorter"). */
+  asks: string;
+  /** A path inside this app. */
+  link: string;
+};
+
 /** Ranked by consequence: unanswered reply 90+, meeting within 3h 85, stalled deal 70+, overdue task 40+. */
 export type BriefingNeed = {
   /** `kind:ref`. The rows carry no id of their own, and this is stable across reloads. */
@@ -18,8 +43,9 @@ export type BriefingNeed = {
   /** Where it came from, shown as a pill: "Inbox", "Tasks", "Deals", "Jira". */
   source: string;
   /**
-   * What it is: `task`, `deal`, `reply`, `watch`. Decides what the agent can be
-   * asked to do about it — see `lib/briefing/instructions.ts`.
+   * What it is: `task`, `deal`, `reply`, `appointment`, `watch`, and since v2
+   * `inbox_reply`, `reply_approval`, `automation_fix`, `automation_stopped`.
+   * The older kinds decide what the agent can be asked (`lib/briefing/instructions.ts`).
    */
   kind: string;
   /** The record's own id. A Laravel number, kept as a string; it names the row for the agent. */
@@ -33,9 +59,13 @@ export type BriefingNeed = {
    */
   why: string;
   weight: number;
+  /** inbox_reply and reply_approval carry the email itself. */
+  draft: BriefingDraft | null;
+  /** v2's kinds bring their own buttons; the older kinds (task, deal…) have none and ask the agent. */
+  actions: BriefingAction[];
 };
 
-/** A count on the strip across the top: `{label: "new leads", value: 43}`. */
+/** A count on the strip across the top: `{label: "new customers", value: 43}`; the label is the API's. */
 export type BriefingPulse = { label: string; value: number };
 
 /** A line in the schedule. `time` is already formatted ("11:00") or "" for an all-day item. */
@@ -48,7 +78,8 @@ export type BriefingToday = { time: string; what: string; sub: string };
  */
 export type BriefingTone = "neutral" | "warn" | "good";
 
-export type BriefingKnow = { tone: BriefingTone; text: string };
+/** A line of FYI. A `suggestion` (handoff v2) adds its ref and two buttons: Automate it, Not useful. */
+export type BriefingKnow = { tone: BriefingTone; text: string; kind: string; ref: string; actions: BriefingAction[] };
 
 export type Briefing = {
   /** The backend's own line, already personalised: "Good morning, Evan". */
@@ -66,7 +97,7 @@ export type Briefing = {
    * itself rather than reading the data.
    */
   empty: boolean;
-  /** When it was assembled. The read is cached hourly, so this can be an hour old. */
+  /** When it was assembled. The read is cached for five minutes, so this can be that old. */
   builtAt: string;
 };
 

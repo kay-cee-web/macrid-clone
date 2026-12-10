@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
-import { RepliesView } from "@/components/replies/RepliesView";
-import { pageMetadata } from "@/lib/seo/site";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Replies",
-  description: "First replies and sequence emails waiting for your OK.",
-  path: "/customers/replies",
-});
-
-export default function RepliesPage() {
-  return <RepliesView />;
+/**
+ * The Replies page is gone (handoff v2, 2026-12-09): replies waiting for a yes
+ * are Briefing items now, with Approve & send and Reject on each card.
+ */
+export default function RepliesRedirect() {
+  redirect("/briefing");
 }

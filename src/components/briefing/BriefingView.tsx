@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
+import { usePolling } from "@/hooks/usePolling";
 import { timeAgo } from "@/lib/format";
 import { fetchBriefing } from "@/services/briefing";
 import { BriefingKnow } from "./BriefingKnow";
@@ -12,15 +14,17 @@ import { BriefingNeeds } from "./BriefingNeeds";
 import { BriefingPulse } from "./BriefingPulse";
 import { BriefingToday } from "./BriefingToday";
 
+/** Handoff v2: every five minutes while the tab is visible (it was hourly). */
+const REFRESH_MS = 5 * 60_000;
+
 /**
  * The briefing — what needs the user today, or that nothing does.
  *
- * Read-only on purpose. Everything here is gathered and ranked server-side in
- * plain SQL, so the numbers are the account's own and none of them can be
- * invented. The actions the prototype drew (draft a reply, handled, snooze)
- * have no routes yet and are deliberately absent rather than stubbed: a button
- * that looks like it works and doesn't costs exactly the trust this screen
- * exists to earn.
+ * Everything here is gathered and ranked server-side in plain SQL, so the
+ * numbers are the account's own and none of them can be invented. Since v2 it
+ * is also the one place for what waits on the user — inbox replies, replies to
+ * approve, automation fixes — and their buttons come in the payload. After any
+ * of them runs, and on Refresh, it gathers again with `?refresh=1`.
  */
 export function BriefingView({
   onAct,
@@ -30,7 +34,21 @@ export function BriefingView({
   onAct: (instruction: string) => void;
   showGreeting?: boolean;
 }) {
-  const { data, status, error, refreshing, reload } = useAsync(() => fetchBriefing(), [], "Could not load your briefing");
+  /** Whether the next read skips the server's cache. Set with the reload, so the loader it runs sees it. */
+  const [fresh, setFresh] = useState(false);
+  const { data, status, error, refreshing, reload } = useAsync(
+    () => fetchBriefing({ refresh: fresh }),
+    [],
+    "Could not load your briefing",
+  );
+  const regather = () => {
+    setFresh(true);
+    reload();
+  };
+  usePolling(() => {
+    setFresh(false);
+    reload();
+  }, REFRESH_MS, status === "ready");
 
   if (status === "error") {
     return (
@@ -66,17 +84,17 @@ export function BriefingView({
 
       <BriefingPulse pulse={data.pulse} />
 
-      <BriefingNeeds needs={data.needs} more={data.needsMore} onAct={onAct} />
+      <BriefingNeeds needs={data.needs} more={data.needsMore} onAct={onAct} onDone={regather} />
       <BriefingToday today={data.today} onAct={onAct} />
-      <BriefingKnow know={data.know} />
+      <BriefingKnow know={data.know} onDone={regather} />
 
       <div className="flex items-center gap-3 text-xs text-muted">
-        {/* The read is cached for an hour, so saying when it was gathered is not a detail. */}
+        {/* The read is cached, so saying when it was gathered is not a detail. */}
         {data.builtAt && <span>Gathered {timeAgo(data.builtAt)}</span>}
         <Button
           variant="ghost"
           size="sm"
-          onClick={reload}
+          onClick={regather}
           disabled={refreshing}
           icon={<RefreshCw className={refreshing ? "size-3.5 animate-spin" : "size-3.5"} />}
         >

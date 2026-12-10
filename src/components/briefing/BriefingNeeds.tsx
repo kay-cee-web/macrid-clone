@@ -13,14 +13,20 @@ import { NeedCard } from "./NeedCard";
  * every morning is justifying itself rather than reading the data, so this says
  * so plainly instead of apologising for having nothing.
  */
+const draftKey = (need: BriefingNeed) =>
+  need.draft ? `${need.id}|${need.draft.subject}|${need.draft.body}` : need.id;
+
 export function BriefingNeeds({
   needs,
   more,
   onAct,
+  onDone,
 }: {
   needs: BriefingNeed[];
   more: number;
   onAct: (instruction: string) => void;
+  /** After a card's own button ran: gather again. */
+  onDone: () => void;
 }) {
   if (!needs.length) {
     return (
@@ -39,7 +45,8 @@ export function BriefingNeeds({
       {/* Cards, not full-width rows: on a wide screen a lone row stretches into a banner. */}
       <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
         {needs.map((need) => (
-          <NeedCard key={need.id} need={need} onAct={onAct} />
+          // A new draft (after Rewrite) is a new card, so edits to the old one don't linger over it.
+          <NeedCard key={draftKey(need)} need={need} onAct={onAct} onDone={onDone} />
         ))}
       </div>
       {more > 0 && (

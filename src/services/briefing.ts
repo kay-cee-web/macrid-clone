@@ -2,20 +2,21 @@ import { api } from "@/lib/api/client";
 import { assertEnvelope } from "@/lib/api/errors";
 import { toText } from "@/lib/api/pick";
 import { toBriefing } from "@/lib/briefing/normalize";
-import type { Briefing, BriefingSettings } from "@/types/briefing";
+import type { Briefing, BriefingAction, BriefingSettings } from "@/types/briefing";
 
 /**
- * The four `/briefing` routes (live, probed with a token 2026-09-30).
+ * The four `/briefing` routes (live, probed with a token 2026-09-30), and the
+ * buttons its cards carry since v2 (2026-12-09).
  *
- * Gathering happens server-side in plain SQL and is cached for an hour, so this
- * is a cheap read the screen can make on every open.
+ * Gathering happens server-side in plain SQL and is cached, so this is a cheap
+ * read the screen can make on every open and every five minutes.
  */
 type Row = Record<string, unknown>;
 
 const messageOf = (data: unknown, fallback: string) => toText((data as Row)?.message) || fallback;
 
 export type BriefingOptions = {
-  /** Skip the hourly cache and gather again. Confirmed: `built_at` moves. */
+  /** Skip the cache and gather again — after every action (v2). Confirmed: `built_at` moves. */
   refresh?: boolean;
   /**
    * Let the model reorder and reword what SQL already found. It is forbidden
@@ -31,6 +32,26 @@ export async function fetchBriefing({ refresh, polish }: BriefingOptions = {}): 
   const { data } = await api.get("/briefing", { params });
   assertEnvelope(data, "Could not load your briefing");
   return toBriefing(data);
+}
+
+/** What an action answered: its `message`, and the agent it set to work on, when it names one. */
+export type ActionResult = { message: string; agentId: string };
+
+/**
+ * Runs one card button: `method` + `path` under the Dexisphere base, with the
+ * body `bodyFor` built (`lib/briefing/actions.ts` checked the path). A 422 —
+ * a placeholder left in, a send that failed — throws, and its message is the
+ * one to show. Some are slow (Rewrite, Automate it: 5–60 s) and are never retried.
+ */
+export async function runBriefingAction(action: BriefingAction, body?: Record<string, string>): Promise<ActionResult> {
+  const { data } = await api.request({ method: action.method, url: action.path, data: body });
+  assertEnvelope(data, `Could not ${action.label.toLowerCase()}`);
+  const row = (data ?? {}) as Row;
+  const nested = (key: string) => ((row[key] ?? {}) as Row);
+  return {
+    message: toText(row.message) || `${action.label}: done.`,
+    agentId: toText(row.agent_id) || toText(nested("agent").id) || toText(nested("automation").agent_id),
+  };
 }
 
 /**

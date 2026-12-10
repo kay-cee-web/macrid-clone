@@ -1,13 +1,15 @@
 import type { BriefingNeed, BriefingToday } from "@/types/briefing";
 
 /**
- * What a briefing button says to the agent.
+ * What a briefing button says to the agent, for the older kinds (task, deal,
+ * reply, appointment, watch) that bring no `actions` of their own. v2's kinds
+ * carry their buttons in the payload (`lib/briefing/actions.ts`).
  *
- * There is no route that clears, snoozes or answers a briefing item, and there
- * shouldn't be: the briefing is recomputed from the records each time, so the
- * only way to make an item go away is to change the thing it is about. That is
- * the agent's job, and it already has the tools — `complete_task`,
- * `update_record`, `move_deal_stage`, `read_inbox`, `send_email`.
+ * For these there is no route that clears, snoozes or answers the item: the
+ * briefing is recomputed from the records each time, so the only way to make
+ * one go away is to change the thing it is about. That is the agent's job, and
+ * it already has the tools — `complete_task`, `update_record`,
+ * `move_deal_stage`, `read_inbox`, `send_email`.
  *
  * So every button here writes one sentence and sends it to the chat, where the
  * user watches the agent do it and the work receipt shows what changed. The

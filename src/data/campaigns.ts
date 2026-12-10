@@ -6,7 +6,6 @@ import type { PillTone } from "@/components/ui/Pill";
  * The paths are the handoff's; notification links point at them.
  */
 export const FORMS_HREF = "/customers/forms";
-export const REPLIES_HREF = "/customers/replies";
 export const SEQUENCES_HREF = "/customers/sequences";
 export const NEWSLETTERS_HREF = "/customers/newsletters";
 
@@ -48,16 +47,6 @@ export const captureStatus = lookup({
   duplicate: { label: "Duplicate", tone: "neutral" },
   invalid: { label: "Invalid", tone: "bad" },
   failed: { label: "Failed", tone: "bad" },
-});
-
-export const replyStatus = lookup({
-  pending: { label: "Waiting", tone: "warn" },
-  approved: { label: "Approved", tone: "accent" },
-  sending: { label: "Sending", tone: "accent" },
-  sent: { label: "Sent", tone: "good" },
-  rejected: { label: "Rejected", tone: "neutral" },
-  failed: { label: "Failed", tone: "bad" },
-  skipped: { label: "Skipped", tone: "neutral" },
 });
 
 export const sequenceStatus = lookup({

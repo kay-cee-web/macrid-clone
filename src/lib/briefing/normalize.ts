@@ -7,6 +7,7 @@ import type {
   BriefingToday,
   BriefingTone,
 } from "@/types/briefing";
+import { toActions, toDraft } from "./actions";
 
 /**
  * Readers for `GET /briefing`, confirmed against a live reply (2026-09-30):
@@ -20,7 +21,9 @@ import type {
  * Three things the payload does that the client has to absorb: `ref` is a
  * number (every Laravel id is, and it ends up in URLs and React keys), `tone`
  * is `""` on every row rather than the `warn`/`good` the spec showed, and
- * `built_at` is an ISO string with an offset. A section the backend skips
+ * `built_at` is an ISO string with an offset. Since v2 (2026-12-09, seen live
+ * 2026-12-10) a need may add `draft` and `actions`, and a know line may be a
+ * `suggestion` with `ref` and `actions`. A section the backend skips
  * arrives missing rather than empty, so every read is tolerant — a briefing
  * that renders three of its four parts beats one that throws.
  */
@@ -52,6 +55,8 @@ function toNeed(row: Row, index: number): BriefingNeed {
     body: toText(pickField(row, ["body", "detail", "summary"])),
     why: toText(pickField(row, ["why", "reason", "because"])),
     weight: toNumber(pickField(row, ["weight", "score", "rank"])),
+    draft: toDraft(row.draft),
+    actions: toActions(row.actions),
   };
 }
 
@@ -69,6 +74,9 @@ const toToday = (row: Row): BriefingToday => ({
 const toKnow = (row: Row): BriefingKnow => ({
   tone: toTone(pickField(row, ["tone", "level"])),
   text: toText(pickField(row, ["text", "body", "message"])),
+  kind: toText(row.kind),
+  ref: toText(row.ref),
+  actions: toActions(row.actions),
 });
 
 /**
