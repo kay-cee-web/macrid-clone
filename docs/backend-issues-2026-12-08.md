@@ -15,8 +15,10 @@ Dec 8, 2026 · Found during a full end-to-end run of the Dec 6–7 routes on `ap
 | 9 | Weekly schedules read "Mons 9:00" | `GET /schedules`, `GET /agents` | Low |
 | 10 | Role start message lower-cases the first day | `POST /workbench/roles/{role}/start` | Low |
 | 11 | Resume message shows a raw UTC time | `POST /schedules/{kind}/{id}/resume` | Low |
+| 12 | Every chat turn fails: no AI provider works | `POST /agents/{id}/chat` | High (outage) |
+| 13 | The inbox assistant hasn't run since Dec 8 | `POST /inbox-assistant/{id}/run` | High |
 
-Issues 9–11 were found on Dec 10, while building handoff v2.
+Issues 9–13 were found on Dec 10, while building and testing handoff v2.
 
 ## 1. Debug mode is on in production
 
@@ -140,8 +142,39 @@ The time is UTC with no zone, so a user in Lagos reads 09:00 when the run is at 
 
 **Expected:** a short message without the time, such as "Running again.", or the time in the user's own zone, written like `when`.
 
+## 12. Every chat turn fails: no AI provider works
+
+**Request:** `POST /agents/96/chat {"message": "Every Monday at 8, email me last week's sales."}`
+
+**Response:** `500`
+
+```json
+{
+  "status": false,
+  "message": "Failed to process request",
+  "error": "AI chat failed — Openai: OpenAI 429: {\"error\": {\"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\", \"type\": \"insufficient_quota\" … | Ariziy: cURL error 60: SSL certificate problem: certificate has expired … for https://direct.ariziy.com/v1/chat"
+}
+```
+
+Two faults at once:
+- The OpenAI account has **no credits**.
+- The Ariziy fallback's **SSL certificate has expired** (`direct.ariziy.com`).
+
+Nothing that needs the AI works until one of them is fixed: chat, building automations in chat, role routines, inbox sorting and drafts, capture scoring and AI drafts.
+
+## 13. The inbox assistant hasn't run since Dec 8
+
+**Request:** `POST /inbox-assistant/1/run`
+
+**Response:** `200 {"status": true, "message": "Checking denzy.netsprin@gmail.com now. New email shows up here within a minute."}`
+
+**Then:** `GET /inbox-assistant` still shows mailbox 1 with `last_run_at: "2026-12-08T23:07:52+00:00"` and `last_error: "empty response"`, minutes later. The assistant is enabled, so its schedule should have run many times since.
+
+**Expected:** a run that updates `last_run_at`, and a `last_error` that says what failed. "empty response" doesn't. It's likely the AI outage (issue 12); confirm once that's fixed.
+
 ## Working as expected (no action needed)
 
+- A form capture from an address that's already a customer → `status: "duplicate"` (form 3, Dec 10).
 - `POST /employees` for a role whose app isn't connected → `422 {"status":false,"message":"A Social Media Manager works through things this account has not set up yet: …","missing":[…]}`.
 - `GET /notifications?group=<unknown>` → `422 "The selected group is invalid."` The valid groups are payments, customers, campaigns, autopilot, inbox and agent.
 - Every other route in the handoff returned 2xx and did what the doc says (132 calls). This covered:

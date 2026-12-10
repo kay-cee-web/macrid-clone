@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
-import { INBOX_SETUP_HREF } from "@/data/inbox";
+import { MAILBOXES_HREF } from "@/data/inbox";
 import { findSender, senderKey } from "@/lib/campaigns/sender";
 import type { CampaignSender, SenderValue } from "@/types/campaigns";
 
@@ -29,7 +29,7 @@ export function SenderPicker({ id, value, senders, error, onChange }: SenderPick
       <Field id={id} label="Sender">
         <p className="text-sm text-muted">
           Nothing to send from yet.{" "}
-          <Link href={INBOX_SETUP_HREF} className="font-medium text-accent hover:underline">
+          <Link href={MAILBOXES_HREF} className="font-medium text-accent hover:underline">
             Connect a mailbox
           </Link>
         </p>

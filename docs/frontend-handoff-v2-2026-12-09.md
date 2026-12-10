@@ -462,8 +462,8 @@ In this order: removals first, then the screens users touch most.
 - [x] Records › Schedules
 - [x] Records › Campaigns: Sequences, Newsletters, One-sends sub-tabs
 - [x] Records › Customers: Forms manager and From forms view
-- [ ] Settings: Inbox assistant, Notifications; Mailboxes SMTP fields and "Assistant on" tag
-- [ ] Wording pass: "customer" everywhere, never "lead"; US$ with two decimals
+- [x] Settings: Inbox assistant, Notifications; Mailboxes SMTP fields and "Assistant on" tag
+- [x] Wording pass: "customer" everywhere, never "lead"; US$ with two decimals
 
 **Creativeklux, Woxelo, Ebunode**
 

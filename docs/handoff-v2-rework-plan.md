@@ -2,6 +2,8 @@
 
 Dec 10, 2026 · Source: [docs/frontend-handoff-v2-2026-12-09.md](frontend-handoff-v2-2026-12-09.md)
 
+**Status: all seven phases shipped on Dec 10, 2026** (commits `e712a8c`, `7a0b6d3`, `31d66a7`, `b994ab2`, `45ae46b`, `f11560e` and the phase 7 commit). Old `/autopilot/*` and `/customers/*` links redirect, as agreed.
+
 v2 replaces the Dec 6–7 handoff. Nothing gets a page of its own any more. Everything moves into screens Dexisphere already has, and the sidebar goes back to Home, Agent hub, Workbench, Briefing, Meetings, Notes and Records.
 
 The plan runs in seven phases. Each phase follows the same routine:

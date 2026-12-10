@@ -6,6 +6,7 @@ import { InboxAssistantPanel } from "@/components/inbox/setup/InboxAssistantPane
 import { NotificationSettingsPanel } from "@/components/notifications/NotificationSettingsPanel";
 import { useAuth } from "@/hooks/useAuth";
 import { firstName } from "@/lib/format";
+import { MailboxesPanel } from "./MailboxesPanel";
 import { MembersPanel } from "./MembersPanel";
 import { PersonalPanel } from "./PersonalPanel";
 import { SECTION_IDS, SettingsRail, type SectionId } from "./SettingsRail";
@@ -14,8 +15,8 @@ import { KeysPanel, WorkspacePanel } from "./WorkspacePanels";
 
 /**
  * Account-wide settings at `/settings?section=…`. Only what the API actually
- * exposes: the session, the theme, the members, the AI keys, the inbox
- * assistant and notifications. Agent settings stay on the agent.
+ * exposes: the session, the theme, the members, the AI keys, the mailboxes,
+ * the inbox assistant and notifications. Agent settings stay on the agent.
  */
 export function AccountSettings() {
   const { user, signOut } = useAuth();
@@ -33,6 +34,7 @@ export function AccountSettings() {
         {section === "members" && <MembersPanel user={user} />}
         {section === "plan" && <PlanPanel />}
         {section === "keys" && <KeysPanel />}
+        {section === "mailboxes" && <MailboxesPanel />}
         {section === "inbox" && <InboxAssistantPanel />}
         {section === "personal" && user && <PersonalPanel user={user} onSignOut={() => void signOut()} />}
         {section === "notifications" && <NotificationSettingsPanel />}

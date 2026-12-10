@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { Bell, CreditCard, Inbox, KeyRound, Palette, UserRound, Users, type LucideIcon } from "lucide-react";
+import { Bell, CreditCard, Inbox, KeyRound, Mail, Palette, UserRound, Users, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { initialsOf } from "@/lib/format";
 import type { User } from "@/types/auth";
 
-export type SectionId = "workspace" | "members" | "plan" | "keys" | "inbox" | "personal" | "notifications" | "appearance";
+export type SectionId =
+  | "workspace" | "members" | "plan" | "keys" | "mailboxes" | "inbox" | "personal" | "notifications" | "appearance";
 
-export const SECTION_IDS: SectionId[] = ["workspace", "members", "plan", "keys", "inbox", "personal", "notifications", "appearance"];
+export const SECTION_IDS: SectionId[] = [
+  "workspace", "members", "plan", "keys", "mailboxes", "inbox", "personal", "notifications", "appearance",
+];
 
 export const sectionHref = (id: SectionId) => `/settings?section=${id}`;
 
@@ -22,6 +25,7 @@ const GROUPS: { heading: string; items: Item[] }[] = [
       { id: "members", label: "Members", Icon: Users },
       { id: "plan", label: "Plan and billing", Icon: CreditCard },
       { id: "keys", label: "API keys", Icon: KeyRound },
+      { id: "mailboxes", label: "Mailboxes", Icon: Mail },
       { id: "inbox", label: "Inbox assistant", Icon: Inbox },
     ],
   },

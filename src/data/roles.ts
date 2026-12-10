@@ -1,6 +1,7 @@
 import { AppWindow, CreditCard, Globe, Mail, Palette, Sparkles, type LucideIcon } from "lucide-react";
 import { isCategory } from "@/data/ideas";
 import { coverOf } from "@/data/ideas/covers";
+import { MAILBOXES_HREF } from "@/data/inbox";
 import type { RoleSchedule } from "@/types/workbenchRole";
 
 /** 1 = Monday … 7 = Sunday, as the schedule stores them. */
@@ -36,14 +37,15 @@ export const setUpTitle = (label: string) => `Set up ${/^[aeiou]/i.test(label) ?
 
 /**
  * What a role works in, and how the card fixes it when it's missing (handoff
- * v2): the apps and a mailbox connect in place through the connector flows;
- * payments go to Records › Payments, where all six providers are.
+ * v2): the apps and a mailbox connect in place through the connector flows
+ * (a mailbox's `href`, Settings › Mailboxes, is where it's managed); payments
+ * go to Records › Payments, where all six providers are.
  */
 export const NEEDS: Record<string, { label: string; Icon: LucideIcon; action: string; connector?: string; href?: string }> = {
   creativeklux: { label: "Creativeklux", Icon: Palette, action: "Connect Creativeklux", connector: "creativeklux" },
   woxelo: { label: "Woxelo", Icon: Globe, action: "Connect Woxelo", connector: "woxelo" },
   ebunode: { label: "Ebunode", Icon: AppWindow, action: "Connect Ebunode", connector: "ebunode" },
-  mailbox: { label: "A mailbox", Icon: Mail, action: "Connect a mailbox", connector: "mailbox" },
+  mailbox: { label: "A mailbox", Icon: Mail, action: "Connect a mailbox", connector: "mailbox", href: MAILBOXES_HREF },
   payments: { label: "A payment account", Icon: CreditCard, action: "Connect payments", href: "/records/payments" },
 };
 

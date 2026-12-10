@@ -23,7 +23,8 @@ export const SKILLS: Skill[] = [
     description: "Wire a funnel form to the rest of the app: create the customer, add it to the right list, start the welcome sequence, and schedule the follow-up task." },
   { slug: "page-from-template", category: "Build funnels", surface: "Page building",
     description: "Take a template that already converts, put your offer, proof and colours through it, and hand back a page that reads like you wrote it." },
-  { slug: "lead-magnet", category: "Build funnels", surface: "Page building",
+  // The slug stays (it's typed as /lead-magnet); the name is what people read.
+  { slug: "lead-magnet", name: "Giveaway Page", category: "Build funnels", surface: "Page building",
     description: "Design the free thing worth an email address, write the page that asks for it, and set up the email that actually delivers it." },
   { slug: "thank-you-page", category: "Build funnels", surface: "Page building",
     description: "Turn the page nobody thinks about into the one that books the call: what happens next, when, and the one thing to do while waiting." },
@@ -79,7 +80,7 @@ export const SKILLS: Skill[] = [
     description: "Sum up the week's sends, opens, replies and closed deals into one short report, and name the campaign that earned the most of them." },
   { slug: "channel-scorecard", category: "Study performance", surface: "Message sending",
     description: "Compare email, WhatsApp and SMS on replies and closed deals over a period, and say where the next campaign should go." },
-  { slug: "cost-per-lead", category: "Study performance", surface: "Customer sourcing",
+  { slug: "cost-per-lead", name: "Cost per Customer", category: "Study performance", surface: "Customer sourcing",
     description: "Work out what each list cost per customer and per closed deal, rank them, and show which source is quietly losing you money." },
   { slug: "campaign-postmortem", category: "Study performance", surface: "Business growth",
     description: "Take one campaign apart afterwards: who it reached, where it lost people, and the two changes most likely to move the next one." },

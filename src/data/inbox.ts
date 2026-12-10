@@ -1,5 +1,8 @@
 import type { SmtpEncryption } from "@/types/inboxAssistant";
 
+/** Settings → Mailboxes (handoff v2): connect, test and remove the inboxes agents read. */
+export const MAILBOXES_HREF = "/settings?section=mailboxes";
+
 /** Settings → Inbox assistant (handoff v2); waiting emails themselves are in Briefing. */
 export const INBOX_SETUP_HREF = "/settings?section=inbox";
 /** The assistant opened on one mailbox, as the Mailboxes list links to it. */
