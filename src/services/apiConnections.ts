@@ -5,21 +5,25 @@ import { toApiConnection, toApiConnections, toTestResult } from "@/lib/apiConnec
 import type { ApiConnection, ApiConnectionInput, ConnectionTestRequest, ConnectionTestResult } from "@/types/apiConnection";
 
 /**
- * `/automation-connections` (probed 2026-12-08): every API the user added, and
- * the Netsprin apps as rows with a `preset`. Creating one tests the address
- * first — a private or unreachable one is a 422 "That address cannot be reached
- * from Dexisphere." — and the secret is never sent back.
+ * Connectors › Any API (handoff v2, 2026-12-09): `/connectors/apis`, the same
+ * rows `/automation-connections` held when it was probed (2026-12-08). The
+ * Netsprin apps are rows here too, with a `preset`; Any API shows only the
+ * user's own (`preset` null). Creating one tests the address first — a private
+ * or unreachable one is a 422 "That address cannot be reached from
+ * Dexisphere." — and the secret is never sent back.
  */
-const path = (id: string) => `/automation-connections/${encodeURIComponent(id)}`;
+const BASE = "/connectors/apis";
+const path = (id: string) => `${BASE}/${encodeURIComponent(id)}`;
 
+/** The user's own APIs; the apps' rows are left out, since their cards are connectors. */
 export async function fetchApiConnections(): Promise<ApiConnection[]> {
-  const { data } = await api.get("/automation-connections");
-  assertEnvelope(data, "Could not load your connections");
-  return toApiConnections(data);
+  const { data } = await api.get(BASE);
+  assertEnvelope(data, "Could not load your APIs");
+  return toApiConnections(data).filter((row) => !row.preset);
 }
 
 export async function createApiConnection(input: ApiConnectionInput): Promise<ApiConnection> {
-  const { data } = await api.post("/automation-connections", input);
+  const { data } = await api.post(BASE, input);
   assertEnvelope(data, "Could not add that API");
   return toApiConnection(pickOne<Record<string, unknown>>(data, "connection"));
 }
@@ -42,7 +46,7 @@ export async function testApiConnection(id: string, request: ConnectionTestReque
   return toTestResult(data);
 }
 
-/** Automations that use it pause and ask the owner; for an app, the key is revoked on its side too. */
+/** Automations that use it pause and ask the owner. */
 export async function deleteApiConnection(id: string): Promise<string> {
   const { data } = await api.delete(path(id));
   assertEnvelope(data, "Could not remove that connection");

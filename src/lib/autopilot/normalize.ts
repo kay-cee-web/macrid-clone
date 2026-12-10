@@ -1,5 +1,5 @@
 import { toNumber, toText, toUtcIso } from "@/lib/api/pick";
-import type { Automation, AutomationDetail, AutomationStep, BuildResult, StepStat } from "@/types/autopilot";
+import type { Automation, AutomationDetail, AutomationStep, StepStat } from "@/types/autopilot";
 
 /**
  * Automation payloads as seen 2026-12-08: list rows inside a Laravel paginator,
@@ -77,10 +77,4 @@ export function toDetail(data: unknown): AutomationDetail {
     stepStats: stats,
     versions: versions.map((row) => ({ version: toNumber(row.version), changeNote: toText(row.change_note), createdAt: toUtcIso(row.created_at) })),
   };
-}
-
-/** `{automation, questions}`; a 422 may carry `questions` alone, which are asked, not shown as an error. */
-export function toBuildResult(data: unknown): BuildResult {
-  const body = asRow(data);
-  return { automation: body.automation ? toAutomation(body.automation) : null, questions: texts(body.questions) };
 }

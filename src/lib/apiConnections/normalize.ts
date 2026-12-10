@@ -1,5 +1,5 @@
-import { pickList, toBool, toMaybeNumber, toNumber, toText, toUtcIso } from "@/lib/api/pick";
-import type { ApiAuthType, ApiConnection, AppPreset, AppUsage, ConnectionTestResult } from "@/types/apiConnection";
+import { pickList, toBool, toMaybeNumber, toText, toUtcIso } from "@/lib/api/pick";
+import type { ApiAuthType, ApiConnection, ConnectionTestResult } from "@/types/apiConnection";
 
 type Row = Record<string, unknown>;
 
@@ -31,30 +31,6 @@ export function toApiConnection(row: Row): ApiConnection {
 }
 
 export const toApiConnections = (data: unknown) => pickList<Row>(data, "connections").map(toApiConnection);
-
-/** `{preset, name, about, key_hint, one_click, connection_id}`. */
-export const toPreset = (row: Row): AppPreset => ({
-  preset: toText(row.preset),
-  name: toText(row.name),
-  keyHint: toText(row.key_hint),
-  oneClick: toBool(row.one_click, true),
-  connectionId: toText(row.connection_id),
-});
-
-/** `{days, tokens_per_dollar, apps: [{connection_id, name, preset, charges, usd, tokens, last_at}]}`. */
-export function toUsage(data: unknown): { days: number; items: AppUsage[] } {
-  const body = asRecord(data);
-  return {
-    days: toNumber(body.days) || 30,
-    items: pickList<Row>(data, "apps").map((row) => ({
-      connectionId: toText(row.connection_id),
-      preset: toText(row.preset),
-      tokens: toNumber(row.tokens),
-      usd: toNumber(row.usd),
-      lastAt: toUtcIso(row.last_at),
-    })),
-  };
-}
 
 /** `{status, message: "It works.", response: {status: 200, body}}`. */
 export function toTestResult(data: unknown): ConnectionTestResult {

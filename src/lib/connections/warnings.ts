@@ -21,8 +21,8 @@ export function disconnectWarning(connector: Connector, detail: string) {
       ? `Agents stop posting to ${connector.name}${which}. Anything already posted stays where it is.`
       : `Agents stop watching ${connector.name}${which} and stop telling you what changed there. Nothing inside ${connector.name} is touched.`;
   }
-  if (connector.store === "apps") {
-    return `Its key is revoked on ${connector.name}'s side too. Automations that use it pause and ask you.`;
+  if (connector.category === "apps") {
+    return `Its key is switched off on ${connector.name}'s side too. Automations that use it pause and ask you.`;
   }
   if (connector.googleService) {
     return `Agents lose ${connector.name} straight away. Your other Google connections keep working.`;

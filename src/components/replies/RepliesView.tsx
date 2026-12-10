@@ -12,7 +12,6 @@ import { Select } from "@/components/ui/Select";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
 import { extractApiError } from "@/lib/api/errors";
-import { refreshNavBadges } from "@/lib/ui/navBadges";
 import { approveReplies, fetchReplies } from "@/services/replies";
 import { ReplyCard } from "./ReplyCard";
 
@@ -53,7 +52,6 @@ export function RepliesView() {
     setSelected(new Set());
     setSkipped({});
     list.reload();
-    void refreshNavBadges();
   };
 
   async function approveSelected() {
@@ -63,7 +61,6 @@ export function RepliesView() {
       console.log("✅ Replies approved", result);
       setSelected(new Set());
       list.reload();
-      void refreshNavBadges();
       setSkipped(Object.fromEntries(result.skipped.map((row) => [row.id, row.reason])));
       const left = result.skipped.length ? ` ${result.skipped.length} need a fix first.` : "";
       toast.success(`${result.approved.toLocaleString()} approved.${left}`);

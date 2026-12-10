@@ -2,37 +2,33 @@ import { AppWindow, Globe, Palette } from "lucide-react";
 import type { Connector } from "@/types/connector";
 
 /**
- * The Netsprin apps (handoff 2026-12-07). One click: the app's consent page,
- * then back to /autopilot/connections, connected. A free account there is
- * enough; what Dexisphere asks of it is paid with Dexisphere tokens at cost,
- * and the app's own plan limits still apply.
+ * The Netsprin apps (handoff v2, 2026-12-09): ordinary OAuth connectors that
+ * `GET /connectors` lists under `apps`. Connect opens the app's own consent
+ * page in a popup, where a free account is enough; the popup posts the same
+ * `dexisphere-connector` message as Google's. Work done there is paid with
+ * Dexisphere tokens, and the app's own plan limits still apply. Disconnect is
+ * `DELETE /connectors/{key}`, which switches the key off in the app too.
  *
- * The descriptions are the handoff's card text. The key field is the fallback
- * for "Use an API key instead", with each app's own hint from
- * `/automation-connections/presets` (probed 2026-12-08). Adding a preset the
- * backend offers is one entry here.
+ * The descriptions are the handoff's card text.
  */
-const app = (help: string): Pick<Connector, "category" | "auth" | "store" | "fields"> => ({
+const app = (key: string): Pick<Connector, "key" | "category" | "auth" | "connect"> => ({
+  key,
   category: "apps",
-  auth: "app",
-  store: "apps",
-  fields: [{ name: "secret", label: "API key", type: "password", required: true, help }],
+  auth: "oauth",
+  connect: `/connectors/${key}/redirect`,
 });
 
 export const APP_CONNECTORS: Connector[] = [
   {
-    key: "creativeklux", name: "Creativeklux", Icon: Palette,
-    ...app("Creativeklux → Settings → API keys (starts with ck_live_)"),
+    ...app("creativeklux"), name: "Creativeklux", Icon: Palette,
     description: "Design ad and social creatives, schedule and publish posts, run ads.",
   },
   {
-    key: "woxelo", name: "Woxelo", Icon: Globe,
-    ...app("Woxelo → Autopilot → API keys (starts with wx_live_)"),
+    ...app("woxelo"), name: "Woxelo", Icon: Globe,
     description: "Build and change websites, mobile apps and sales funnels.",
   },
   {
-    key: "ebunode", name: "Ebunode", Icon: AppWindow,
-    ...app("Ebunode → Ultragent → API keys (starts with eb_live_)"),
+    ...app("ebunode"), name: "Ebunode", Icon: AppWindow,
     description: "Build, change and publish apps, software and games.",
   },
 ];

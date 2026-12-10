@@ -1,11 +1,11 @@
 "use client";
 
-import { useListedAgents } from "@/hooks/useListedAgents";
+import { useAgents } from "@/hooks/useAgents";
 import { SIDEBAR_LIST_LIMIT, SidebarAgentList } from "./SidebarAgentList";
 
 /** Starred agents, behind a disclosure. `favorite` comes from the agent row. */
 export function FavoriteAgents({ onNavigate }: { onNavigate?: () => void }) {
-  const { agents, status } = useListedAgents();
+  const { agents, status } = useAgents();
   const starred = agents.filter((agent) => agent.favorite);
 
   return (

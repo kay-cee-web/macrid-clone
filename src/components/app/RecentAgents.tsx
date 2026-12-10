@@ -1,11 +1,11 @@
 "use client";
 
-import { useListedAgents } from "@/hooks/useListedAgents";
+import { useAgents } from "@/hooks/useAgents";
 import { SIDEBAR_LIST_LIMIT, SidebarAgentList } from "./SidebarAgentList";
 
 /** The agents touched most recently (the store is already sorted by edit time). */
 export function RecentAgents({ onNavigate }: { onNavigate?: () => void }) {
-  const { agents, status } = useListedAgents();
+  const { agents, status } = useAgents();
 
   return (
     <SidebarAgentList

@@ -1,7 +1,7 @@
 /**
- * Autopilot automations (handoff 2026-12-07). An automation, its detail
- * (`step_stats`, `versions`, `runs`), a test run and its steps were all seen
- * 2026-12-08; fixes, suggestions and real runs are the doc's shapes.
+ * Step-by-step automations an agent built in chat (handoff 2026-12-07, kept by
+ * v2 for the agent's Workflows tab). An automation, its detail (`step_stats`,
+ * `versions`, `runs`), a test run and its steps were all seen 2026-12-08.
  */
 export type StepType = "tool" | "wait" | "condition" | "notify" | "ask_agent" | "http" | "stop" | (string & {});
 
@@ -104,38 +104,8 @@ export type AutomationDetail = {
   versions: AutomationVersion[];
 };
 
-/** `/automations/draft`, `/revise` and a suggestion's accept: the automation, plus anything it needs to ask. */
-export type BuildResult = { automation: Automation | null; questions: string[] };
-
 /** `steps` is what ran (a retried step twice); `graph` is the automation as it stood for this run. */
 export type RunDetail = { run: Run; steps: RunStep[]; graph: AutomationStep[] };
-
-export type Fix = {
-  id: string;
-  automationId: string;
-  automationName: string;
-  runId: string;
-  stepKey: string;
-  errorClass: string;
-  error: string;
-  diagnosis: string;
-  /** The proposed change to the step's arguments, or null. */
-  proposedArgs: Record<string, unknown> | null;
-  /** proposed, auto, approved, applied or rejected. */
-  status: string;
-  createdAt: string;
-};
-
-export type Suggestion = {
-  id: string;
-  title: string;
-  description: string;
-  evidenceCount: number;
-  examples: string[];
-  /** new, accepted or dismissed. */
-  status: string;
-  automationId: string;
-};
 
 /** A Laravel paginator, one page of it. */
 export type PageOf<T> = { items: T[]; page: number; lastPage: number; total: number };

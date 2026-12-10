@@ -1,12 +1,6 @@
 import { CreditCard, Globe, Mail, Palette, type LucideIcon } from "lucide-react";
-import type { PillTone } from "@/components/ui/Pill";
 import { INBOX_SETUP_HREF } from "@/data/inbox";
 import type { EmployeeSchedule } from "@/types/employee";
-
-/** The handoff's routes (2026-12-07). */
-export const EMPLOYEES_HREF = "/autopilot/employees";
-export const HIRE_HREF = `${EMPLOYEES_HREF}/hire`;
-export const employeeHref = (id: string) => `${EMPLOYEES_HREF}/${encodeURIComponent(id)}`;
 
 /** 1 = Monday … 7 = Sunday, as the schedule stores them. */
 export const DAYS = [
@@ -53,19 +47,4 @@ export function missingNeeds(needs: string[], missing: string[]): string[] {
   const text = missing.join(" ").toLowerCase();
   const words: Record<string, string> = { creativeklux: "creativeklux", woxelo: "woxelo", mailbox: "mailbox", payments: "payment" };
   return needs.filter((need) => text.includes(words[need] ?? need));
-}
-
-type Label = { label: string; tone: PillTone };
-
-/** Shift statuses aren't listed in the handoff; these are the likely ones, anything else shows as written. */
-export function shiftStatus(status: string): Label {
-  const known: Record<string, Label> = {
-    done: { label: "Done", tone: "good" },
-    ok: { label: "Done", tone: "good" },
-    success: { label: "Done", tone: "good" },
-    running: { label: "Working", tone: "accent" },
-    failed: { label: "Failed", tone: "bad" },
-    error: { label: "Failed", tone: "bad" },
-  };
-  return known[status] ?? { label: status ? status.charAt(0).toUpperCase() + status.slice(1) : "—", tone: "neutral" };
 }

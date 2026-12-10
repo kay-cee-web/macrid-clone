@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/Button";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { macridAppLink } from "@/lib/config";
 import type { Connector } from "@/types/connector";
-import { AppActions } from "./AppActions";
 import { useConnectorFlows } from "./ConnectorFlows";
 import { EmailPlatformActions } from "./EmailPlatformActions";
 import { PaymentActions } from "./PaymentActions";
@@ -42,7 +41,6 @@ export function ConnectorActions({ connector, compact = false }: { connector: Co
   const flows = useConnectorFlows();
   // Until the status is known, offer nothing: a second "Add key" would POST a duplicate row.
   if (!flows?.connections) return null;
-  if (connector.auth === "app") return <AppActions connector={connector} compact={compact} />;
 
   const status = flows.connections.state[connector.key]?.status;
   const connected = status === "connected";

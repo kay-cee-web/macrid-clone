@@ -1,13 +1,12 @@
 import { isAxiosError } from "axios";
 import { api } from "@/lib/api/client";
 import { assertEnvelope, extractApiError } from "@/lib/api/errors";
-import { applyApps, applyEmailPlatforms, applyPayments, applyWorkTools } from "@/lib/connections/ownedAccounts";
+import { applyEmailPlatforms, applyPayments, applyWorkTools } from "@/lib/connections/ownedAccounts";
 import {
   applyGoogleServices, applyMailAccounts, applyMailboxes, applyPlatformRows, applySmsSenders,
 } from "@/lib/connections/ownedState";
 import { applyLegacyRows, applyModernRows } from "@/lib/connections/readState";
 import type { ConnectionState, Connections } from "@/types/connector";
-import { fetchApps } from "./apps";
 import { fetchEmailPlatforms } from "./emailPlatforms";
 import { fetchGoogleServices } from "./googleConnectors";
 import { fetchMailboxes } from "./mailboxes";
@@ -49,7 +48,6 @@ const GROUPS: Group[] = [
   group("email platforms", fetchEmailPlatforms, applyEmailPlatforms),
   group("payment accounts", fetchPaymentConnectionsWithWebhooks, applyPayments),
   group("work tools", fetchWorkTools, applyWorkTools),
-  group("connected apps", () => fetchApps(), applyApps),
   group("mailboxes", fetchMailboxes, applyMailboxes),
   group("Google connections", fetchGoogleServices, applyGoogleServices),
   group("sending addresses", fetchMailAccounts, applyMailAccounts),

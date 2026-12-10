@@ -15,7 +15,7 @@ import type { NotificationChannel } from "@/types/notification";
 import { NotificationEventTable } from "./NotificationEventTable";
 
 const CHANNEL_HELP: Record<NotificationChannel, string> = {
-  in_app: "The bell in Dexisphere.",
+  in_app: "Briefing in Dexisphere.",
   email: "To the address below.",
   chat: "Your briefing channel on WhatsApp, Telegram or Slack, else your agent's chat.",
 };
@@ -27,7 +27,7 @@ export function NotificationSettingsPanel() {
 
   return (
     <div className="grid gap-6">
-      <PanelHeading title="Notifications" description="What Dexisphere tells you about, and where." />
+      <PanelHeading title="Notifications" description="Alerts show in Briefing. Choose what also goes to email and chat." />
 
       {settings ? (
         <>

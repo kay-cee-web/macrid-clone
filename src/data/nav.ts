@@ -1,8 +1,4 @@
-import {
-  ClipboardList, Cpu, Database, House, Inbox, LayoutGrid, ListOrdered, MailCheck, Newspaper, NotebookPen, Plug, Settings,
-  Sunrise, TrendingUp, UsersRound, Video, Workflow, Wrench, type LucideIcon,
-} from "lucide-react";
-import type { BadgeKey } from "@/lib/ui/navBadges";
+import { Cpu, Database, House, LayoutGrid, NotebookPen, Settings, Sunrise, Video, type LucideIcon } from "lucide-react";
 
 export type NavItem = {
   href: string;
@@ -10,8 +6,6 @@ export type NavItem = {
   Icon: LucideIcon;
   /** Also active on nested routes (/records/customers under /records). */
   matchPrefix?: boolean;
-  /** A waiting count shown beside it (`lib/ui/navBadges.ts`). */
-  badge?: BadgeKey;
 };
 
 /** The app's sections, in sidebar order. */
@@ -26,38 +20,6 @@ export const MAIN_NAV: NavItem[] = [
   { href: "/meetings", label: "Meetings", Icon: Video, matchPrefix: true },
   { href: "/notes", label: "Notes", Icon: NotebookPen, matchPrefix: true },
   { href: "/records", label: "Records", Icon: Database, matchPrefix: true },
-];
-
-export type NavGroup = { label: string; items: NavItem[] };
-
-/**
- * The handoff's sidebar groups (2026-12-07), under the main sections in the
- * sidebar, the drawer and the rail — not the phone tab bar, which has room for
- * five. Each item arrives with its page, so none ever leads to a 404; the
- * handoff's order is Automations, Inbox, Employees, Connections, Fixes, Value,
- * then Customers & campaigns.
- */
-export const NAV_GROUPS: NavGroup[] = [
-  {
-    label: "Autopilot",
-    items: [
-      { href: "/autopilot/automations", label: "Automations", Icon: Workflow, matchPrefix: true },
-      { href: "/autopilot/inbox", label: "Inbox", Icon: Inbox, matchPrefix: true, badge: "inbox" },
-      { href: "/autopilot/employees", label: "Employees", Icon: UsersRound, matchPrefix: true },
-      { href: "/autopilot/connections", label: "Connections", Icon: Plug, matchPrefix: true },
-      { href: "/autopilot/fixes", label: "Fixes", Icon: Wrench, matchPrefix: true, badge: "fixes" },
-      { href: "/autopilot/value", label: "Value", Icon: TrendingUp, matchPrefix: true },
-    ],
-  },
-  {
-    label: "Customers & campaigns",
-    items: [
-      { href: "/customers/forms", label: "Forms", Icon: ClipboardList, matchPrefix: true },
-      { href: "/customers/replies", label: "Replies", Icon: MailCheck, matchPrefix: true, badge: "replies" },
-      { href: "/customers/sequences", label: "Sequences", Icon: ListOrdered, matchPrefix: true },
-      { href: "/customers/newsletters", label: "Newsletters & one-sends", Icon: Newspaper, matchPrefix: true },
-    ],
-  },
 ];
 
 /** The sidebar keeps Settings in its footer; the phone tab bar gives it a tab of its own. */

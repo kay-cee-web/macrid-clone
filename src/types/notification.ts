@@ -1,35 +1,10 @@
 /**
- * Account notifications (handoff 2026-12-07): the bell, the Notifications page
- * and Settings → Notifications. Named `AppNotification` so it never shadows the
- * browser's own `Notification`.
+ * Settings → Notifications (handoff v2, 2026-12-09): what also goes to email
+ * and chat. In-app alerts are Briefing now, so `in_app` is read and kept but
+ * never offered.
  */
-export type NotificationLevel = "info" | "success" | "warning" | "error";
 
-export type AppNotification = {
-  id: string;
-  event: string;
-  level: NotificationLevel;
-  title: string;
-  body: string;
-  /** A path inside this app, or "" when there's nowhere to go. */
-  link: string;
-  /** A burst of the same event (an import, a sales rush) is one entry with a count. */
-  count: number;
-  read: boolean;
-  createdAt: string;
-};
-
-export type NotificationPage = {
-  items: AppNotification[];
-  unread: number;
-  page: number;
-  lastPage: number;
-  total: number;
-};
-
-export type NotificationQuery = { unread?: boolean; group?: string; page?: number; perPage?: number };
-
-/** Where a notification can go. In app is the bell. */
+/** Where a notification can go. In app is Briefing. */
 export type NotificationChannel = "in_app" | "email" | "chat";
 
 export type EventSetting = { key: string; group: string; label: string } & Record<NotificationChannel, boolean>;

@@ -1,7 +1,6 @@
 /**
- * Autopilot connections (handoff 2026-12-07, probed 2026-12-08): any HTTPS API
- * the user adds once, plus the three Netsprin apps (Creativeklux, Woxelo,
- * Ebunode), which are the same rows with a `preset`.
+ * Connectors › Any API (handoff v2; rows probed 2026-12-08): any HTTPS API the
+ * user adds once. The Netsprin apps are the same rows with a `preset`.
  */
 export type ApiAuthType = "none" | "bearer" | "header" | "query" | "basic";
 
@@ -41,18 +40,3 @@ export type ConnectionTestRequest = { method?: "GET" | "POST"; path?: string };
 
 /** `{message, response: {status, body}}` — the API's own answer, shown as it came. */
 export type ConnectionTestResult = { message: string; status: number | null; body: unknown };
-
-export type AppPreset = {
-  preset: string;
-  name: string;
-  /** Where to find a key, for "Use an API key instead". */
-  keyHint: string;
-  oneClick: boolean;
-  /** Set once connected. */
-  connectionId: string;
-};
-
-export type AppUsage = { connectionId: string; preset: string; tokens: number; usd: number; lastAt: string };
-
-/** Everything the apps group needs for its cards, read together. */
-export type AppsSnapshot = { presets: AppPreset[]; connections: ApiConnection[]; usage: AppUsage[]; days: number };

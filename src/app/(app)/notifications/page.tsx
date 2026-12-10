@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
-import { NotificationsView } from "@/components/notifications/NotificationsView";
-import { pageMetadata } from "@/lib/seo/site";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Notifications",
-  description: "Everything Dexisphere told you about: payments, customers, inbox, campaigns and Autopilot.",
-  path: "/notifications",
-});
-
-export default function NotificationsPage() {
-  return <NotificationsView />;
+/**
+ * The Notifications page is gone (handoff v2, 2026-12-09): alerts show in
+ * Briefing. Links already sent in emails and chat still land somewhere useful.
+ */
+export default function NotificationsRedirect() {
+  redirect("/briefing");
 }
