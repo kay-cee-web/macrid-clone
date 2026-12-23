@@ -10,6 +10,7 @@ export function RecentAgents({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <SidebarAgentList
       title="Recents"
+      storageKey="sidebar.recents.open"
       items={agents.slice(0, SIDEBAR_LIST_LIMIT)}
       loading={(status === "idle" || status === "loading") && agents.length === 0}
       empty={status === "error" ? "Couldn't load your agents." : "Agents you create show up here."}
