@@ -79,7 +79,9 @@ function OverflowChips<T extends string>({ label, value, items, onChange, chipCl
   const activeIsHidden = hidden.some((item) => item.value === value);
 
   return (
-    <div ref={outerRef} className={cn("relative w-full overflow-hidden py-1", className)}>
+    // `overflow-x-clip`, not `overflow-hidden`: it hides the wide measuring copy sideways
+    // while leaving the y-axis visible, so the "More" menu can drop below the row.
+    <div ref={outerRef} className={cn("relative w-full overflow-x-clip py-1", className)}>
       {/* Off-screen copy of every chip plus a sample "More", measured for the fit maths. */}
       <div ref={measureRef} aria-hidden className="pointer-events-none invisible absolute left-0 top-0 flex gap-2">
         {items.map((item) => (
