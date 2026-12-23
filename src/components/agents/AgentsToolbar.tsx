@@ -31,60 +31,63 @@ export function AgentsToolbar(props: AgentsToolbarProps) {
   const sortLabel = SORT_OPTIONS.find((option) => option.id === sort)?.label ?? "Sort";
 
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <Menu
-        align="start"
-        items={SORT_OPTIONS.map((option) => ({
-          label: option.label,
-          checked: option.id === sort,
-          onSelect: () => onSort(option.id),
-        }))}
-        trigger={(triggerProps) => (
-          <button
-            type="button"
-            {...triggerProps}
-            className={buttonStyles({ variant: "secondary", className: "h-10 w-44 justify-between rounded-lg px-4 font-normal" })}
-          >
-            {sortLabel}
-            <ChevronDown className="size-4 text-muted" />
-          </button>
-        )}
-      />
+    <div className="grid gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Menu
+          align="start"
+          items={SORT_OPTIONS.map((option) => ({
+            label: option.label,
+            checked: option.id === sort,
+            onSelect: () => onSort(option.id),
+          }))}
+          trigger={(triggerProps) => (
+            <button
+              type="button"
+              {...triggerProps}
+              className={buttonStyles({ variant: "secondary", className: "h-10 w-44 justify-between rounded-lg px-4 font-normal" })}
+            >
+              {sortLabel}
+              <ChevronDown className="size-4 text-muted" />
+            </button>
+          )}
+        />
 
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+          <label htmlFor="agent-search" className="sr-only">
+            Search agents
+          </label>
+          <Input
+            id="agent-search"
+            type="search"
+            value={query}
+            onChange={(event) => onQuery(event.target.value)}
+            placeholder="Search"
+            leading={<Search />}
+            className="h-10 w-full min-w-0 rounded-lg border-transparent bg-raised sm:w-80"
+          />
+          <SegmentedControl
+            label="Layout"
+            value={view}
+            onChange={onView}
+            options={[
+              { value: "grid", label: "Grid view", icon: <LayoutGrid />, iconOnly: true },
+              { value: "list", label: "List view", icon: <List />, iconOnly: true },
+            ]}
+          />
+        </div>
+      </div>
+
+      {/* Its own row so the chips get the full width to adapt to; extras fold into "More". */}
       {categories.length > 1 && (
         <FilterChips
           variant="outline"
+          overflow
           label="Agent categories"
           value={category}
           onChange={onCategory}
           items={[{ value: "all", label: "All" }, ...categories.map((c) => ({ value: c, label: c }))]}
-          className="min-w-0 max-w-full"
         />
       )}
-
-      <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
-        <label htmlFor="agent-search" className="sr-only">
-          Search agents
-        </label>
-        <Input
-          id="agent-search"
-          type="search"
-          value={query}
-          onChange={(event) => onQuery(event.target.value)}
-          placeholder="Search"
-          leading={<Search />}
-          className="h-10 w-full min-w-0 rounded-lg border-transparent bg-raised sm:w-80"
-        />
-        <SegmentedControl
-          label="Layout"
-          value={view}
-          onChange={onView}
-          options={[
-            { value: "grid", label: "Grid view", icon: <LayoutGrid />, iconOnly: true },
-            { value: "list", label: "List view", icon: <List />, iconOnly: true },
-          ]}
-        />
-      </div>
     </div>
   );
 }
