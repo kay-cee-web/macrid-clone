@@ -12,8 +12,8 @@ const badgeText = (count: number) => (count > 99 ? "99+" : String(count));
 /**
  * The bell (handoff 2026-12-23): a red unread badge, hidden at 0, and the
  * notifications panel on a click. Every bell shares one count and one poll
- * (`lib/notifications/unread.ts`), so mounting it in the sidebar, the rail and
- * the phone header costs a single request a minute.
+ * (`lib/notifications/unread.ts`), so mounting it on Home and in the phone
+ * header costs a single request a minute.
  */
 export function NotificationBell({
   compact = false, floating = false, className,

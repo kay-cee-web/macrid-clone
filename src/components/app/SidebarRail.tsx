@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftOpen } from "lucide-react";
-import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { IconButton } from "@/components/ui/IconButton";
 import { MAIN_NAV, SETTINGS_NAV, type NavItem } from "@/data/nav";
 import { cn } from "@/lib/cn";
@@ -27,7 +26,7 @@ function RailLink({ item, active }: { item: NavItem; active: boolean }) {
   );
 }
 
-/** The collapsed sidebar: the open button and the bell, then each section as an icon. */
+/** The collapsed sidebar: the open button, then each section as an icon. */
 export function SidebarRail({ onExpand }: { onExpand: () => void }) {
   const pathname = usePathname();
   return (
@@ -36,7 +35,6 @@ export function SidebarRail({ onExpand }: { onExpand: () => void }) {
         <IconButton label="Open sidebar" onClick={onExpand} className="size-10 rounded-xl">
           <PanelLeftOpen />
         </IconButton>
-        <NotificationBell />
       </div>
       <nav aria-label="Agents" className="grid gap-1">
         {MAIN_NAV.map((item) => (
