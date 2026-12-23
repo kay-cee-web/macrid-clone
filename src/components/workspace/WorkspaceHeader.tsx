@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FileText, SquarePen } from "lucide-react";
 import { AgentActionsMenu, type AgentDialog } from "@/components/agents/AgentActionsMenu";
 import { AgentAvatar } from "@/components/agents/AgentAvatar";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Pill } from "@/components/ui/Pill";
@@ -65,6 +66,8 @@ export function WorkspaceHeader({ agent, onInstructions, onDialog }: WorkspaceHe
           <FileText />
         </IconButton>
         <AgentActionsMenu agent={agent} onDialog={onDialog} />
+        {/* The app's top bar steps aside for this header, so the bell sits at its end (phones have the top bar's). */}
+        <NotificationBell compact className="hidden lg:inline-flex" />
       </div>
       <RouteTabs label="Agent sections" tabs={tabs} className="px-3 sm:px-5" />
     </header>
