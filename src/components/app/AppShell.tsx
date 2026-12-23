@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu as MenuIcon, X } from "lucide-react";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { IconButton } from "@/components/ui/IconButton";
 import { Logo } from "@/components/ui/Logo";
 import { useSidebarCollapsed } from "@/hooks/useSidebarCollapsed";
@@ -44,6 +45,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <MenuIcon />
         </IconButton>
         <Logo />
+        <NotificationBell compact className="ml-auto" />
       </header>
 
       <div

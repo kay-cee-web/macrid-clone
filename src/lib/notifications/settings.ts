@@ -2,22 +2,10 @@ import type { NotificationSettings, SettingsPatch } from "@/types/notification";
 
 /**
  * Settings changes travel as patches — exactly what `PUT /notifications/settings`
- * takes — so the screen can lay its unsaved and just-saved edits over what it
- * loaded, and take one back if the save fails.
+ * takes — so the screen can lay the saves still in flight over the last
+ * settings the server returned. A save that fails simply leaves the overlay,
+ * which is the rollback.
  */
-
-/** `b` wins, two levels deep (channels, and each event's channels). */
-export function mergePatch(a: SettingsPatch, b: SettingsPatch): SettingsPatch {
-  const events = { ...a.events };
-  for (const [key, value] of Object.entries(b.events ?? {})) events[key] = { ...events[key], ...value };
-  return {
-    ...a,
-    ...b,
-    channels: { ...a.channels, ...b.channels },
-    events,
-  };
-}
-
 export function applyPatch(settings: NotificationSettings, patch: SettingsPatch): NotificationSettings {
   return {
     ...settings,
@@ -26,3 +14,13 @@ export function applyPatch(settings: NotificationSettings, patch: SettingsPatch)
     events: settings.events.map((event) => ({ ...event, ...patch.events?.[event.key] })),
   };
 }
+
+/**
+ * The groups in the order `GET` listed them. A save's answer may not repeat
+ * `groups`, in which case its own order is only the events' order, so the
+ * loaded order wins and anything new goes after it.
+ */
+export const keepOrder = (settings: NotificationSettings, loaded: string[] = []): NotificationSettings => ({
+  ...settings,
+  groups: [...new Set([...loaded, ...settings.groups])],
+});
