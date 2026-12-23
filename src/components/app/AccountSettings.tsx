@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { PlanPanel } from "@/components/billing/PlanPanel";
+import { DevelopersPanel } from "@/components/developer/DevelopersPanel";
 import { InboxAssistantPanel } from "@/components/inbox/setup/InboxAssistantPanel";
 import { NotificationSettingsPanel } from "@/components/notifications/NotificationSettingsPanel";
 import { useAuth } from "@/hooks/useAuth";
@@ -34,6 +35,7 @@ export function AccountSettings() {
         {section === "members" && <MembersPanel user={user} />}
         {section === "plan" && <PlanPanel />}
         {section === "keys" && <KeysPanel />}
+        {section === "developers" && <DevelopersPanel />}
         {section === "mailboxes" && <MailboxesPanel />}
         {section === "inbox" && <InboxAssistantPanel />}
         {section === "personal" && user && <PersonalPanel user={user} onSignOut={() => void signOut()} />}

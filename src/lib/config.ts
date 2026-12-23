@@ -12,5 +12,8 @@ export const DEXISPHERE_SITE_URL = (process.env.NEXT_PUBLIC_DEXISPHERE_SITE_URL 
 export const dexisphereSiteLink = (path: string) =>
   `${DEXISPHERE_SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
+/** Public API documentation. The Developers tab prefers the URL the API returns; this is the fallback. */
+export const DEXISPHERE_DOCS_URL = "https://api.dexisphere.com/docs";
+
 /** @deprecated Use dexisphereAppLink instead. */
 export const macridAppLink = dexisphereAppLink;
