@@ -1,67 +1,34 @@
 "use client";
 
-import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { AnnouncementPill } from "@/components/ui/AnnouncementPill";
-import { TokenBalance } from "@/components/workspace/TokenBalance";
-import { ComposerWithAttachments } from "@/components/chat/ComposerWithAttachments";
-import { SuggestionChips } from "@/components/chat/SuggestionChips";
-import { useCreateAgent } from "@/hooks/useCreateAgent";
-import { useGreeting } from "@/hooks/useGreeting";
-import type { Idea } from "@/types/idea";
-import { IdeaBrowser } from "./IdeaBrowser";
+import { HomeHero } from "@/components/home/HomeHero";
+import { LiveActivity } from "@/components/home/LiveActivity";
+import { TeamToday } from "@/components/home/TeamToday";
+import { WaitingForYou } from "@/components/home/WaitingForYou";
+import { useHomeBriefing } from "@/hooks/useHomeBriefing";
 
-const PILL = "h-10 rounded-full border border-line bg-surface/80 px-4 shadow-float backdrop-blur";
-
+/**
+ * Home (design "Dexisphere Home", 2026-12-23): hand a task off at the top,
+ * then the team's day underneath — real counts, the items waiting on the user
+ * (reviewed in place) and what just happened. Every workflow card lives on
+ * Workbench › Workflows now.
+ */
 export function AgentsHome() {
   const searchParams = useSearchParams();
-  // `?task=` still drafts here: a skill's "Use" lands on home with `/slug` to finish typing.
-  const [task, setTask] = useState(() => searchParams.get("task") ?? "");
-  const { create, creating } = useCreateAgent();
-  const greeting = useGreeting();
-
-  /**
-   * Everything on home starts work: the typed task, a suggestion and an idea card each make the
-   * agent and open its chat with the task already sent, rather than leaving it in a composer.
-   */
-  const startNow = (text: string) => void create(text, [], { send: true });
-  const pickIdea = (idea: Idea) => startNow(idea.description);
+  // One briefing read feeds both the counts and the review stack.
+  const briefing = useHomeBriefing();
 
   return (
     <div className="min-h-full">
-      {/* Holds its height while the balance is still unknown, so the hero doesn't jump when it appears. */}
-      <div className="flex min-h-14 items-center justify-end gap-2 px-4 pt-4 sm:px-6">
-        <TokenBalance className={PILL} />
-      </div>
+      {/* `?task=` still drafts here: a skill's "Use" lands on home with `/slug` to finish typing. */}
+      <HomeHero initialTask={searchParams.get("task") ?? ""} />
 
-      {/* As wide as the agent hub, so the task cards fill the space; the hero stays narrow inside it. */}
-      <div className="mx-auto grid w-full max-w-400 gap-24 px-4 pb-20 pt-12 sm:px-8 lg:pt-[10vh] xl:px-14">
-        <section className="mx-auto grid w-full max-w-3xl justify-items-center gap-10">
-          <div className="grid justify-items-center gap-8 text-center">
-            <AnnouncementPill href="/records">Every reply now shows what your agent changed</AnnouncementPill>
-            {/* The line changes with the hour, so it lands on the client (see useGreeting). */}
-            <h1 className="text-balance text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
-              {greeting}
-            </h1>
-          </div>
-
-          <ComposerWithAttachments
-            id="new-agent-task"
-            label="Describe the task for a new agent"
-            value={task}
-            onChange={setTask}
-            onSubmit={async (value, images) => Boolean(await create(value, images, { send: true }))}
-            submitting={creating}
-            submitLabel="Create agent"
-            placeholder="Describe a task to hand off…"
-            className="w-full"
-          />
-
-          <SuggestionChips onPick={startNow} disabled={creating} />
-        </section>
-
-        {/* Two rows is enough to start from; the whole catalogue lives on Workbench → Workflows. */}
-        <IdeaBrowser onPick={pickIdea} limit={6} moreHref="/agents/workbench" disabled={creating} />
+      <div className="mx-auto grid w-full max-w-310 gap-5 px-4 pb-20 sm:px-8">
+        <TeamToday pulse={briefing.data?.pulse ?? null} pulseFailed={briefing.status === "error"} />
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <WaitingForYou briefing={briefing} />
+          <LiveActivity />
+        </div>
       </div>
     </div>
   );

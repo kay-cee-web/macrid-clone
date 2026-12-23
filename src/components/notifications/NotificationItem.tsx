@@ -1,21 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Check, CircleAlert, CircleCheck, Ellipsis, Trash2, TriangleAlert, type LucideIcon } from "lucide-react";
+import { Check, Ellipsis, Trash2 } from "lucide-react";
 import { IconButton } from "@/components/ui/IconButton";
 import { Menu, type MenuItem } from "@/components/ui/Menu";
 import { cn } from "@/lib/cn";
 import { formatDateTime, timeAgo } from "@/lib/format";
 import { menuSide } from "@/lib/notifications/feed";
-import type { AppNotification, NotificationLevel } from "@/types/notification";
-
-/** The handoff's icons: success a green check, info a blue dot, warning an amber triangle, error a red circle. */
-const LEVELS: Record<NotificationLevel, { Icon: LucideIcon | null; tone: string }> = {
-  success: { Icon: CircleCheck, tone: "bg-good-soft text-good" },
-  info: { Icon: null, tone: "bg-accent-soft text-accent" },
-  warning: { Icon: TriangleAlert, tone: "bg-warn-soft text-warn" },
-  error: { Icon: CircleAlert, tone: "bg-bad-soft text-bad" },
-};
+import { LEVEL_LOOK } from "@/lib/notifications/levels";
+import type { AppNotification } from "@/types/notification";
 
 /** A `ui/Menu` row is 36px tall; its padding and the gap to the trigger add 16. */
 const menuHeight = (rows: number) => rows * 36 + 16;
@@ -37,7 +30,7 @@ type NotificationItemProps = {
  */
 export function NotificationItem({ item, leaving, onOpen, onRead, onDelete }: NotificationItemProps) {
   const [side, setSide] = useState<"top" | "bottom">("bottom");
-  const { Icon, tone } = LEVELS[item.level];
+  const { Icon, tone } = LEVEL_LOOK[item.level];
   const menu: MenuItem[] = [
     ...(item.read ? [] : [{ label: "Mark as read", icon: <Check />, onSelect: () => onRead(item) }]),
     { label: "Delete", icon: <Trash2 />, tone: "danger", onSelect: () => onDelete(item) },

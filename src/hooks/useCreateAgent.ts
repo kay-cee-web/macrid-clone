@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { createAgent } from "@/lib/agents/actions";
+import { agentChatHref } from "@/lib/agents/chatLink";
 import { extractApiError } from "@/lib/api/errors";
 import type { ChatImage } from "@/types/agent";
 
@@ -28,12 +29,7 @@ export function useCreateAgent() {
     try {
       const agent = await createAgent(brief ? { instructions: brief } : {});
       toast.success(`${agent.name} is ready.`);
-      const query = new URLSearchParams();
-      if (brief) query.set("task", brief);
-      images.forEach((image) => query.append("img", image.url));
-      if (brief && options.send) query.set("send", "1");
-      const suffix = query.size ? `?${query.toString()}` : "";
-      router.push(`/agents/${agent.id}${suffix}`);
+      router.push(agentChatHref(agent.id, { task: brief, images, send: options.send }));
       return agent;
     } catch (err) {
       toast.error(extractApiError(err, "Could not create the agent"));

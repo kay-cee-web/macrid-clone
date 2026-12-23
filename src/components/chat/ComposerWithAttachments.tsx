@@ -1,6 +1,6 @@
 "use client";
 
-import type { Ref, SetStateAction } from "react";
+import type { ReactNode, Ref, SetStateAction } from "react";
 import { TaskComposer } from "@/components/agents/TaskComposer";
 import { useAttachments } from "@/hooks/useAttachments";
 import type { ChatImage } from "@/types/agent";
@@ -19,12 +19,14 @@ type ComposerWithAttachmentsProps = {
   placeholder?: string;
   initialImageUrls?: string[];
   textareaRef?: Ref<HTMLTextAreaElement>;
+  /** More controls beside the attach button (Home's "Give it to"). */
+  tools?: ReactNode;
   className?: string;
 };
 
 /** TaskComposer plus image uploads. Used by the Agents home and the chat. */
 export function ComposerWithAttachments({
-  onSubmit, submitting, disabled, initialImageUrls, onChange, ...rest
+  onSubmit, submitting, disabled, initialImageUrls, onChange, tools, ...rest
 }: ComposerWithAttachmentsProps) {
   const attachments = useAttachments(initialImageUrls);
 
@@ -35,7 +37,12 @@ export function ComposerWithAttachments({
       submitting={submitting || attachments.uploading}
       submitDisabled={disabled}
       header={<AttachmentList items={attachments.items} onRemove={attachments.remove} />}
-      tools={<AttachButton onFiles={attachments.add} disabled={attachments.full} />}
+      tools={
+        <>
+          <AttachButton onFiles={attachments.add} disabled={attachments.full} />
+          {tools}
+        </>
+      }
       onSubmit={async (text) => {
         const images = attachments.images;
         const accepted = await onSubmit(text, images);
