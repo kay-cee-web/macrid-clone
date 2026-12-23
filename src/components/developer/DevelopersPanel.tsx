@@ -4,10 +4,12 @@ import { CircleAlert } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAsync } from "@/hooks/useAsync";
+import { DEXISPHERE_DOCS_URL } from "@/lib/config";
 import { fetchApiKeys } from "@/services/developer";
 import { PanelHeading } from "@/components/app/SettingsPanels";
 import { ApiKeysCard } from "./ApiKeysCard";
 import { ConnectedAppsCard } from "./ConnectedAppsCard";
+import { WebhooksCard } from "./webhooks/WebhooksCard";
 
 /**
  * Settings › Developers: call Dexisphere from code (API keys), connect AI apps
@@ -47,6 +49,9 @@ export function DevelopersPanel() {
           />
         </>
       )}
+
+      {/* Outside the /api-keys branch: webhooks have their own read and show even when that one failed. */}
+      <WebhooksCard docsUrl={load.data?.docsUrl || DEXISPHERE_DOCS_URL} />
     </div>
   );
 }

@@ -1,15 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Ellipsis, ExternalLink, KeyRound, Pencil, Plus, Trash2 } from "lucide-react";
+import { ExternalLink, KeyRound, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { CopyField } from "@/components/ui/CopyField";
 import { DataTable, type Column } from "@/components/ui/DataTable";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { IconButton } from "@/components/ui/IconButton";
-import { Menu } from "@/components/ui/Menu";
+import { RowMenu } from "@/components/ui/RowMenu";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { useAgents } from "@/hooks/useAgents";
 import { extractApiError } from "@/lib/api/errors";
@@ -54,18 +53,14 @@ export function ApiKeysCard({ load, onChanged }: { load: ApiKeysLoad; onChanged:
       header: "Actions",
       hideHeader: true,
       className: "w-12",
+      // A portal menu: DataTable's overflow-x-auto wrapper would clip `ui/Menu`'s dropdown.
       cell: (row) => (
-        <Menu
-          align="end"
+        <RowMenu
+          label={`Actions for ${row.name}`}
           items={[
             { label: "Edit", icon: <Pencil />, onSelect: () => setEditing(row) },
             { label: "Revoke key", icon: <Trash2 />, tone: "danger", onSelect: () => setRevoking(row) },
           ]}
-          trigger={(props) => (
-            <IconButton label={`Actions for ${row.name}`} {...props}>
-              <Ellipsis />
-            </IconButton>
-          )}
         />
       ),
     },
@@ -78,15 +73,12 @@ export function ApiKeysCard({ load, onChanged }: { load: ApiKeysLoad; onChanged:
           Read the docs
           <ExternalLink className="size-3.5" />
         </a>
-        <Button
-          size="sm"
-          icon={<Plus className="size-4" />}
-          disabled={atLimit}
-          title={atLimit ? `You have ${load.limit} keys. Revoke one first.` : undefined}
-          onClick={() => setCreating(true)}
-        >
-          Create key
-        </Button>
+        {/* The tooltip sits on a wrapper: a disabled button gets no hover, so its own title never shows. */}
+        <span title={atLimit ? `You have ${load.limit} keys. Revoke one first.` : undefined} className="inline-flex">
+          <Button size="sm" icon={<Plus className="size-4" />} disabled={atLimit} onClick={() => setCreating(true)}>
+            Create key
+          </Button>
+        </span>
       </CardHeader>
 
       {load.apiUrl && <CopyField label="API base" value={load.apiUrl} />}
