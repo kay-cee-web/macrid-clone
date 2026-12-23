@@ -3,31 +3,25 @@
 import { useRef, useState } from "react";
 import { ComposerWithAttachments } from "@/components/chat/ComposerWithAttachments";
 import { SuggestionChips } from "@/components/chat/SuggestionChips";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { AnnouncementPill } from "@/components/ui/AnnouncementPill";
 import { TokenBalance } from "@/components/workspace/TokenBalance";
-import { useAuth } from "@/hooks/useAuth";
-import { useDayPart } from "@/hooks/useGreeting";
 import { useHandOff } from "@/hooks/useHandOff";
-import { firstName } from "@/lib/format";
-import { salutationOf } from "@/lib/greeting";
 import { AssigneeSelect } from "./AssigneeSelect";
 
 const PILL = "h-10 rounded-full border border-line bg-surface/80 px-4 shadow-float backdrop-blur";
 
 /**
- * Home's top: the greeting, the headline and the composer that hands a task
- * off, to a new agent or one picked under "Give it to". A suggestion fills the
- * composer (rather than sending) so the user can still choose who gets it.
+ * Home's top: the token balance and the bell, the headline and the composer
+ * that hands a task off, to a new agent or one picked under "Give it to". A
+ * suggestion fills the composer (rather than sending) so the user can still
+ * choose who gets it.
  */
 export function HomeHero({ initialTask }: { initialTask: string }) {
   const [task, setTask] = useState(initialTask);
   const [assignee, setAssignee] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { handOff, creating } = useHandOff();
-  const { user } = useAuth();
-  // Null on the server: the hour is the viewer's own, so the line lands after mount.
-  const part = useDayPart();
-  const name = firstName(user?.name);
 
   const fill = (text: string) => {
     setTask(text);
@@ -43,19 +37,18 @@ export function HomeHero({ initialTask }: { initialTask: string }) {
       </div>
 
       {/* Holds its height while the balance is still unknown, so the hero doesn't jump when it appears. */}
-      <div className="flex min-h-14 items-center justify-end px-4 pt-4 sm:px-6">
+      <div className="flex min-h-14 items-center justify-end gap-2 px-4 pt-4 sm:px-6">
         <TokenBalance className={PILL} />
+        {/* Phones already have the bell in the top bar. */}
+        <NotificationBell floating className="hidden lg:inline-flex" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-225 justify-items-center gap-6 px-4 pb-14 pt-4 text-center sm:px-8 lg:pt-8">
-        <AnnouncementPill href="#team-today">Your agents&apos; day now shows right here on Home</AnnouncementPill>
+      <div className="mx-auto grid w-full max-w-225 justify-items-center gap-7 px-4 pb-16 pt-8 text-center sm:px-8 lg:pb-20 lg:pt-20">
+        <AnnouncementPill href="/agents/workbench">Hire a ready-made role that works on its own schedule</AnnouncementPill>
 
-        <div className="grid gap-2">
-          <p className="min-h-6 font-medium text-muted">{part && `${salutationOf(part)}${name ? `, ${name}` : ""}.`}</p>
-          <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-            What should your agent run overnight?
-          </h1>
-        </div>
+        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+          What should your agent run overnight?
+        </h1>
 
         <ComposerWithAttachments
           id="new-agent-task"

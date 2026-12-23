@@ -1,5 +1,6 @@
 /**
- * Which collapsible sidebar sections are open, kept in this browser. Written as
+ * Which collapsible sidebar sections are open, kept in this browser. A section
+ * that starts open stores its key when closed instead (`defaultOpen`). Written as
  * an external store so `useSyncExternalStore` can read it without an effect,
  * and so every copy of a section agrees.
  */

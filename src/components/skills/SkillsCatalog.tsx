@@ -6,7 +6,7 @@ import { Plus, Search, SearchX } from "lucide-react";
 import { WorkbenchTabs } from "@/components/workbench/WorkbenchTabs";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { FilterChips } from "@/components/ui/FilterChips";
+import { DropdownSelect } from "@/components/ui/DropdownSelect";
 import { Input } from "@/components/ui/Input";
 import {
   ALL_SKILLS,
@@ -60,12 +60,12 @@ export function SkillsCatalog() {
       </header>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <FilterChips
-          label="Skill categories"
-          variant="outline"
+        <DropdownSelect
+          label="Category"
           value={filter}
           onChange={setFilter}
-          items={[{ value: "all" as Filter, label: "All" }, ...SKILL_CATEGORIES.map((c) => ({ value: c as Filter, label: c }))]}
+          options={[{ value: "all" as Filter, label: "All categories" }, ...SKILL_CATEGORIES.map((c) => ({ value: c as Filter, label: c }))]}
+          className="w-56"
         />
         <label htmlFor="skill-search" className="sr-only">
           Search skills

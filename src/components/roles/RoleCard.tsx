@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, CircleCheck, CircleDashed } from "lucide-react";
+import { CircleCheck, CircleDashed } from "lucide-react";
+import { CoverOutcomes } from "@/components/agents/CoverOutcomes";
 import { Button } from "@/components/ui/Button";
 import { Pill } from "@/components/ui/Pill";
 import { missingNeeds, NEEDS, roleLook, scheduleWords, setUpTitle } from "@/data/roles";
@@ -48,14 +49,7 @@ export function RoleCard({ role, onSetUp, disabled }: { role: WorkbenchRole; onS
           <div className="grid max-w-[92%] gap-1.5">
             <p className="truncate font-display text-xl font-medium leading-tight tracking-tight text-night-ink @sm:text-2xl">{role.label}</p>
             <p className="hidden text-sm leading-snug text-night-ink/70 @sm:line-clamp-1">{role.about}</p>
-            <ul className="grid gap-0.5">
-              {role.outcomes.map((outcome) => (
-                <li key={outcome} className="flex min-w-0 items-center gap-1.5 text-xs text-night-ink/85">
-                  <Check aria-hidden className="size-3.5 shrink-0 text-good" />
-                  <span className="truncate">{outcome}</span>
-                </li>
-              ))}
-            </ul>
+            <CoverOutcomes outcomes={role.outcomes} />
           </div>
         </div>
       </div>

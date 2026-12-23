@@ -3,6 +3,7 @@ import type { Readiness } from "@/data/ideas";
 import { coverOf, leadOf } from "@/data/ideas/covers";
 import { cn } from "@/lib/cn";
 import type { Idea, IdeaCategory } from "@/types/idea";
+import { CoverOutcomes } from "./CoverOutcomes";
 
 type IdeaCoverProps = {
   idea: Idea;
@@ -10,7 +11,11 @@ type IdeaCoverProps = {
   readiness: Readiness;
 };
 
-/** Generated cover art for a standing task: category glow, headline, and readiness. */
+/**
+ * Generated cover art for a standing task, laid out like a role card: category
+ * and readiness on top, then the headline, one line of what it does and its
+ * three ✓ outcomes.
+ */
 export function IdeaCover({ idea, category, readiness }: IdeaCoverProps) {
   const { Icon, glow } = coverOf(category);
   const lead = leadOf(idea);
@@ -33,7 +38,7 @@ export function IdeaCover({ idea, category, readiness }: IdeaCoverProps) {
         className="absolute -bottom-8 -right-6 size-44 text-night-ink/10 transition-transform duration-500 group-hover:-rotate-6"
       />
 
-      <div className="relative flex h-full flex-col justify-between p-4 @sm:p-5">
+      <div className="relative flex h-full flex-col justify-between gap-2 p-4 @sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="font-mono text-xs uppercase tracking-[0.08em] text-night-ink/75">{category}</span>
           <span
@@ -45,11 +50,12 @@ export function IdeaCover({ idea, category, readiness }: IdeaCoverProps) {
           </span>
         </div>
 
-        <div className="grid max-w-[88%] gap-2">
-          <p className="line-clamp-2 font-display text-xl font-medium @sm:text-2xl leading-tight tracking-tight text-night-ink">
+        <div className="grid max-w-[92%] gap-1.5">
+          <p className="line-clamp-2 font-display text-xl font-medium leading-tight tracking-tight text-night-ink @sm:text-2xl">
             {lead}
           </p>
-          <p className="line-clamp-2 text-xs leading-snug text-night-ink/70 first-letter:uppercase @sm:text-sm">{rest}</p>
+          <p className="hidden text-sm leading-snug text-night-ink/70 first-letter:uppercase @sm:line-clamp-1">{rest}</p>
+          <CoverOutcomes outcomes={idea.outcomes} />
         </div>
       </div>
     </div>

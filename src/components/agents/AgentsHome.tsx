@@ -23,7 +23,8 @@ export function AgentsHome() {
       {/* `?task=` still drafts here: a skill's "Use" lands on home with `/slug` to finish typing. */}
       <HomeHero initialTask={searchParams.get("task") ?? ""} />
 
-      <div className="mx-auto grid w-full max-w-310 gap-5 px-4 pb-20 sm:px-8">
+      {/* The page's full width, in the same container as the Agent hub and Workbench. */}
+      <div className="mx-auto grid w-full max-w-400 gap-5 px-4 pb-20 sm:px-8 xl:px-14">
         <TeamToday pulse={briefing.data?.pulse ?? null} pulseFailed={briefing.status === "error"} />
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <WaitingForYou briefing={briefing} />

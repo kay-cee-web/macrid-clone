@@ -30,6 +30,8 @@ export type Idea = {
   title: string;
   description: string;
   platforms: PlatformId[];
+  /** Three short results the user gets, shown as ✓ lines on the cover like a role card's. */
+  outcomes: [string, string, string];
   /** Works end to end today. Absent means "needs setup", the cautious default. */
   ready?: boolean;
   /** Names something that has to be bought or built first. */

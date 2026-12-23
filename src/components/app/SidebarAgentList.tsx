@@ -23,15 +23,22 @@ type SidebarAgentListProps = {
   viewAllHref?: string;
   /** Turns the title into a disclosure; the open state is kept per browser. */
   storageKey?: string;
+  /**
+   * The disclosure starts open and the key is stored once it's closed, so a
+   * first visit (and the server) shows the list. Off: it starts closed.
+   */
+  defaultOpen?: boolean;
   onNavigate?: () => void;
 };
 
 /** A short, titled list of agents in the sidebar — shared by Favorites and Recents. */
 export function SidebarAgentList({
-  title, items, loading, empty, viewAllHref, storageKey, onNavigate,
+  title, items, loading, empty, viewAllHref, storageKey, defaultOpen = false, onNavigate,
 }: SidebarAgentListProps) {
   const openSections = useSyncExternalStore(subscribeToSections, readOpenSections, serverOpenSections);
-  const open = storageKey ? openSections.has(storageKey) : true;
+  // The stored key means "toggled away from the default": open for Favorites, closed for Recents.
+  const toggled = storageKey ? openSections.has(storageKey) : false;
+  const open = storageKey ? toggled !== defaultOpen : true;
   const toggle = () => storageKey && toggleSection(storageKey);
   const bodyId = `${title.toLowerCase()}-agents`;
 

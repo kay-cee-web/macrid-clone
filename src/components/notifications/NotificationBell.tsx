@@ -15,7 +15,14 @@ const badgeText = (count: number) => (count > 99 ? "99+" : String(count));
  * (`lib/notifications/unread.ts`), so mounting it in the sidebar, the rail and
  * the phone header costs a single request a minute.
  */
-export function NotificationBell({ compact = false, className }: { compact?: boolean; className?: string }) {
+export function NotificationBell({
+  compact = false, floating = false, className,
+}: {
+  compact?: boolean;
+  /** A round, bordered button that floats over a page's backdrop, like Home's token pill. */
+  floating?: boolean;
+  className?: string;
+}) {
   const count = useUnreadNotifications() ?? 0;
 
   return (
@@ -34,6 +41,7 @@ export function NotificationBell({ compact = false, className }: { compact?: boo
             "hover:bg-raised hover:text-ink [&_svg]:size-4.5",
             // The phone header's controls are the smaller IconButton size.
             compact && "size-8 rounded-lg",
+            floating && "rounded-full border border-line bg-surface/80 shadow-float backdrop-blur hover:bg-surface",
           )}
         >
           <Bell aria-hidden />
