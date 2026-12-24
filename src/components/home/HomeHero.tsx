@@ -9,8 +9,6 @@ import { TokenBalance } from "@/components/workspace/TokenBalance";
 import { useHandOff } from "@/hooks/useHandOff";
 import { AssigneeSelect } from "./AssigneeSelect";
 
-const PILL = "h-10 rounded-full border border-line bg-surface/80 px-4 shadow-float backdrop-blur";
-
 /**
  * Home's top: the token balance and the bell, the headline and the composer
  * that hands a task off, to a new agent or one picked under "Give it to". A
@@ -38,9 +36,9 @@ export function HomeHero({ initialTask }: { initialTask: string }) {
 
       {/* Holds its height while the balance is still unknown, so the hero doesn't jump when it appears. */}
       <div className="flex min-h-14 items-center justify-end gap-2 px-4 pt-4 sm:px-6">
-        <TokenBalance className={PILL} />
-        {/* Phones already have the bell in the top bar. */}
+        {/* The bell left of the tokens, where the design marks it; phones have it in the top bar. */}
         <NotificationBell floating className="hidden lg:inline-flex" />
+        <TokenBalance floating />
       </div>
 
       <div className="mx-auto grid w-full max-w-225 justify-items-center gap-7 px-4 pb-16 pt-8 text-center sm:px-8 lg:pb-20 lg:pt-20">

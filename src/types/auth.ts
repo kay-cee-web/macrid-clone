@@ -11,6 +11,8 @@ export type User = {
   /** The avatar's gallery URL — the endpoint takes a link, never a file. */
   profile_pic?: string;
   created_at?: string;
+  /** Tokens left on the account, the running balance each chat turn draws on (a number or a numeric string). */
+  num_tokens?: number | string;
   [key: string]: unknown;
 };
 

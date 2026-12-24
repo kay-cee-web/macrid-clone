@@ -9,10 +9,11 @@ import { PLAN_HREF } from "@/lib/plans/plan";
 const count = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 
 /**
- * Tokens left on the account, as of the last reply (there is no balance
- * endpoint, so nothing shows before the first message). Links to Plan and billing.
+ * Tokens left on the account (`useTokenBalance`: the last reply's figure, else
+ * the user row's). Links to Plan and billing. `floating` is the round, bordered
+ * pill that sits over a page's backdrop beside the bell.
  */
-export function TokenBalance({ className }: { className?: string }) {
+export function TokenBalance({ floating = false, className }: { floating?: boolean; className?: string }) {
   const balance = useTokenBalance();
   if (balance === null) return null;
   const empty = balance <= 0;
@@ -20,10 +21,11 @@ export function TokenBalance({ className }: { className?: string }) {
   return (
     <Link
       href={PLAN_HREF}
-      title={`${balance.toLocaleString("en")} tokens left as of the last reply. Manage your plan.`}
+      title={`${balance.toLocaleString("en")} tokens left. Manage your plan.`}
       className={cn(
         "inline-flex h-8 items-center gap-1.5 rounded-lg px-2 font-mono text-xs transition-colors hover:bg-raised",
         empty ? "text-bad" : "text-muted hover:text-ink",
+        floating && "h-10 rounded-full border border-line bg-surface/80 px-4 shadow-float backdrop-blur",
         className,
       )}
     >

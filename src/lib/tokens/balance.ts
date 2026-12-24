@@ -1,9 +1,9 @@
 import { onAuthEvent } from "@/lib/auth/events";
 
 /**
- * The account's token balance as of the last chat reply. There is no balance
- * endpoint; `tokens_remaining` on each reply is the only source, so this is
- * null until the first turn of the session.
+ * The account's token balance as of the last chat reply (`tokens_remaining`),
+ * null until the first turn of the session. `useTokenBalance` falls back to the
+ * user row's `num_tokens` until then, so the balance shows from the first load.
  */
 let balance: number | null = null;
 const listeners = new Set<() => void>();
